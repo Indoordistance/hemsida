@@ -1,0 +1,809 @@
+/* Indoor Distance – hemsidan. Samma färger som presentationerna och dokumenten (Design/Dokumentstil): papper och sand,
+   petrol, löparbanan i tegel och salvia och Atkinson Hyperlegible i text.
+   Uppgift 3e (Simon 21 nov, skissen "Apple B – modern sans": "snyggare och ännu mer modern, ta stor inspiration av vad
+   Apple gör"): rubrikerna i Inter Tight (bara på hemsidan; appen och dokumenten behåller Newsreader), stort och lugnt,
+   en tunn glasrad överst, telefonerna i fokus, ett mörkt avsnitt med 38 %, en telefon som står still i "Så funkar
+   det", stora kort i en rad och planerna som kort. Färre lådor än i 3d.
+   Uppgift 3f (Simon 23 nov, Apple-finish): telefonerna renderade i Blender (toppen och ramen i stegen), Apple-hörnen
+   som tokens med corner-shape: squircle där det finns stöd, höjdpunkterna på mörkt med prickar och play/paus, och
+   etiketterna och ingresserna som Apples (grå, 600, vanlig skrift).
+   Uppgift 3h (Simon 27 och 28 nov): telefonerna i toppen visar de godkända skisserna med bildtexten "Skiss – appen är
+   under utveckling", föremål från Blender ersätter de ritade bilderna i korten och telefonens skärmar i stegen (ingen
+   ram längre), och merchen är produktbilderna från gamla hemsidan.
+   Alla färgpar för text klarar WCAG AA (4,5:1, stor text 3:1), också i det mörka avsnittet. Glaset (backdrop-filter)
+   finns bara där webbläsaren klarar det (@supports) och blir en fast yta med "minska genomskinlighet". Inga
+   style-attribut i html: CSP:n tillåter bara den här filen. Rörelsen kommer från js/rorelse.js (GSAP). Här finns bara
+   mikrorörelserna på knapparna och det fasta läget för stegen (.fast, som rorelse.js slår på). */
+
+/* Inter Tight 600 och 700 (OFL, @fontsource/inter-tight 5.2.5), latin och latin-ext, från sidan själv. */
+@font-face { font-family: "Inter Tight"; src: url(typsnitt/InterTight-700-latin.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; src: url(typsnitt/InterTight-700-latin-ext.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; src: url(typsnitt/InterTight-600-latin.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; src: url(typsnitt/InterTight-600-latin-ext.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(typsnitt/AtkinsonHyperlegible_400Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(typsnitt/AtkinsonHyperlegible_400Regular_Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(typsnitt/AtkinsonHyperlegible_700Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --papper: #F6F3EC;
+  --sand: #EFE6D8;
+  --kort: #FBF9F4;
+  --kant: #E6DFD2;
+  --text: #1D1F1E;
+  --dampad: #4E5350;
+  --svag: #5E625F;
+  --petrol: #0E5A5F;
+  --petrol-mork: #0A4649;     /* knappen när musen är över */
+  --petrol-text: #F6F3EC;
+  --mint: #E4EEEA;
+  --tabellhuvud: #E3D3BD;
+  --rand: #F6F1E8;
+  --tegel: #E3B898;
+  --salvia: #A9C2B3;
+  --topp-ljus: #F4DCC6;       /* toningen i toppen, som på omslaget, och kortet om snabbloggen */
+  --topp-mitt: #F3E9DA;
+  --salvia-ljus: #DCE7E1;     /* kortet om klubben (skissen "Apple B") */
+  --natt: #0B1D1E;            /* det mörka avsnittet med 38 % (briefen för uppgift 3e) */
+  --linje: rgba(29, 31, 30, .12);
+  --linje-ljus: rgba(246, 243, 236, .18);
+  /* Det grå i Apples typografi (uppgift 3f): etiketterna och ingresserna. Apples #6e6e73 klarar inte AA på vår
+     sand, så på ljust är det den svaga texten (#5E625F, 4,97:1 på sand och 5,6:1 på papper) och på mörkt krämvitt
+     med 66 % (cirka 6,9:1 på #0B1D1E). Nyckelorden i ingresserna står i textfärgen. */
+  --gra: var(--svag);
+  --gra-mork: rgba(246, 243, 236, .66);
+
+  --rubrikfont: "Inter Tight", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --textfont: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --japanska: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  /* Rubrikernas spärrning: tät som på Apples sidor (skissen: -0,035em). Japanska har ingen spärrning. */
+  --spar-stor: -.035em;
+  --spar-mellan: -.03em;
+  --spar-liten: -.02em;
+
+  --kant-ut: 16px;            /* sidans marginal på mobilen */
+  --bredd: 1180px;
+  --sida-kant: max(var(--kant-ut), (100% - var(--bredd)) / 2);   /* fullbreda avsnitt med innehållet i mitten */
+  --avstand: clamp(88px, 12vw, 160px);                            /* mellan avsnitten: mycket luft */
+  --rad-hojd: 48px;           /* glasraden överst */
+
+  /* Glaset: en ljus, genomskinlig yta som gör bakgrunden suddig och lite mer mättad, en ljus kant och en ljus linje
+     överst. --yta och --fast kan ändras per yta. */
+  --glas-yta: rgba(251, 249, 244, .58);
+  --glas-kant: rgba(255, 255, 255, .78);
+  --glas-ljus: inset 0 1px 0 rgba(255, 255, 255, .95);
+  --glas-filter: blur(24px) saturate(1.6);
+  --glas-skugga: 0 18px 44px rgba(90, 60, 30, .12);
+  --tryck: rgba(14, 90, 95, .09);
+  --ut: cubic-bezier(.23, 1, .32, 1);   /* stark ease-out för mikrorörelserna (uppgift 3c) */
+
+  /* Apple-hörnen (uppgift 3f, uppmätt på Apples sidor): kort 28 px, små delar 18 px, stora ytor 36 px och pills
+     980 px. Där webbläsaren klarar corner-shape får korten, mediakorten, planernas kort, panelerna i "Läs mer" och
+     menyerna som fälls ut squircle-hörn, och då skalas radien upp (--hornskala), så att hörnet ser lika stort ut.
+     Pills och runda knappar förblir runda. */
+  --r-kort: 28px;
+  --r-litet: 18px;
+  --r-stor: 36px;
+  --r-pill: 980px;
+  --hornskala: 1;
+  color-scheme: light;
+}
+:root:lang(ja) { --rubrikfont: var(--japanska); --spar-stor: 0; --spar-mellan: 0; --spar-liten: 0; }
+@supports (corner-shape: squircle) {
+  :root { --hornskala: 1.6; }
+  .appkort, .pristabell :where(tr.plan), .kallkort-rad .kallkort, .sprakval-lista, .meny-mobil { corner-shape: squircle; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--papper); scroll-padding-top: calc(var(--rad-hojd) + 16px); }
+
+body {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papper);
+  color: var(--text);
+  font-family: var(--textfont);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--rubrikfont); font-weight: 700; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: rgba(14, 90, 95, .18); color: var(--text); }
+
+/* Japanska: systemets japanska typsnitt, också i rubrikerna, och ingen rad börjar med långt ljud (ー) eller små kana. */
+:lang(ja) { font-family: var(--japanska); line-break: strict; }
+:lang(ja) :is(h1, h2, h3) { font-weight: 700; letter-spacing: 0; word-break: auto-phrase; }
+:lang(ja) .etikett { font-family: var(--japanska); font-weight: 600; letter-spacing: 0; }   /* också sidfotens h2 */
+:lang(ja) :is(.ingress, .las-mer > summary, .steg h3, .appkort h3) { word-break: auto-phrase; }
+html:lang(ja) body { line-height: 1.75; }
+
+a { color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; border-radius: 8px; }
+
+/* Bara för skärmläsare. */
+.dold {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Etiketten över rubrikerna (uppgift 3f, som hos Apple: "vanlig skrift, grå, 600"): cirka 19–21 px i Inter Tight
+   600, inga versaler och ingen spärrning. Den ersätter versaletiketten i petrol från presentationerna. */
+.etikett {
+  font-family: var(--rubrikfont); font-weight: 600; font-size: clamp(1.1875rem, 1.6vw, 1.3125rem); line-height: 1.25;
+  letter-spacing: -.01em; text-transform: none; color: var(--gra);
+}
+
+/* --- Glas ----------------------------------------------------------------------------------------------------
+   Glasraden överst, planernas kort och bildtexten på telefonerna (höjdpunkternas pill och play/paus har sedan
+   rättningsrunda 1 av 3f en fast yta, se nedan). Utan stöd för
+   backdrop-filter och med "minska genomskinlighet" är ytan fast (kortfärgen med kanten), och texten har samma kontrast.
+   :where() håller reglerna på en klass i specificitet, så att varje yta kan ändra sin kant och form efteråt. */
+:is(.glas, .pristabell :where(tr.plan), .solfjader figcaption) {
+  background-color: var(--fast, var(--kort));
+  border: 1px solid var(--kant);
+  box-shadow: var(--glas-skugga);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :is(.glas, .pristabell :where(tr.plan), .solfjader figcaption) {
+    background-color: var(--yta, var(--glas-yta));
+    -webkit-backdrop-filter: var(--glas-filter);
+    backdrop-filter: var(--glas-filter);
+    border-color: var(--glas-kant);
+    box-shadow: var(--glas-ljus), var(--glas-skugga);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :is(.glas, .pristabell :where(tr.plan), .solfjader figcaption) {
+    background-color: var(--fast, var(--kort));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--kant);
+    box-shadow: var(--glas-skugga);
+  }
+}
+
+/* --- Hoppa till innehållet ---------------------------------------------------------------------------------- */
+.hoppa {
+  position: absolute; left: var(--kant-ut); top: 8px; z-index: 100;
+  padding: 12px 18px; border-radius: var(--r-pill);
+  background: var(--petrol); color: var(--petrol-text); font-weight: 700; text-decoration: none;
+  transform: translateY(-200%);
+}
+.hoppa:focus { transform: none; }
+
+/* --- Löparbanan överst på andra sidor än startsidan (startsidan har den bakom telefonerna) -------------------- */
+.topp {
+  position: absolute; z-index: -1; top: 0; left: 0; right: 0;
+  height: clamp(380px, 48vw, 620px);
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--topp-ljus), var(--topp-mitt) 55%, var(--mint));
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.topp .bana { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; }
+.topp ~ main { padding-top: calc(var(--rad-hojd) + 72px); }
+
+/* --- Sidhuvudet: en tunn glasrad över hela bredden (som på Apples sidor) ---------------------------------------
+   Märket, länkarna i mitten (på mobilen i en meny som fälls ut), väntelistan som en liten pill och språkvalet. Raden
+   står kvar högst upp, och sidan scrollar under glaset. */
+.sidhuvud { position: fixed; z-index: 30; top: 0; left: 0; right: 0; }
+
+.glas {
+  --yta: rgba(246, 243, 236, .74);
+  --fast: var(--papper);
+  --glas-skugga: 0 1px 0 rgba(29, 31, 30, .07);
+  position: relative;
+  display: flex; align-items: center; gap: 6px;
+  min-height: var(--rad-hojd);
+  padding: 0 max(10px, (100% - var(--bredd)) / 2) 0 max(var(--kant-ut), (100% - var(--bredd)) / 2);
+  border-width: 0 0 1px; border-radius: 0;
+}
+
+.marke {
+  margin-right: auto; padding: 8px 0;
+  font-family: var(--rubrikfont); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; letter-spacing: var(--spar-liten);
+  color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.sidhuvud-hoger { display: flex; align-items: center; gap: 2px; }
+
+.meny { display: none; }
+.meny ul, .meny-mobil ul { list-style: none; margin: 0; padding: 0; }
+.meny a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--r-pill);
+  font-size: .875rem; line-height: 1.2; color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.meny a:hover { color: var(--petrol); background: var(--tryck); }
+
+/* Väntelistan: en liten pill. Tryckytan är större än pillen (::before). */
+.glas .knapp {
+  position: relative;
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: var(--r-pill);
+  background: var(--petrol); color: var(--petrol-text);
+  font-size: .8125rem; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap;
+}
+.glas .knapp::before { content: ""; position: absolute; inset: -7px 0; }
+.glas .knapp:hover { background: var(--petrol-mork); }
+.glas .vantelista-knapp { display: none; margin-right: 4px; }
+@media (min-width: 375px) { .glas .vantelista-knapp { display: inline-flex; } }
+
+/* Språkmenyn och menyn för mobilen: två <details>, så att de fungerar utan JavaScript. */
+:is(.sprakval, .meny-fall) > summary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 40px; min-height: 40px; padding: 0 8px; border-radius: var(--r-pill);
+  font-size: .875rem; line-height: 1.2; color: var(--text);
+  list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none;
+}
+:is(.sprakval, .meny-fall) > summary::-webkit-details-marker { display: none; }
+:is(.sprakval, .meny-fall) > summary:hover, :is(.sprakval, .meny-fall)[open] > summary { background: var(--tryck); }
+.sprakval { position: relative; }
+.sprak-namn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprakval .pil { display: none; }
+.ikon { width: 20px; height: 20px; flex: none; }
+.pil { width: 14px; height: 14px; flex: none; transition: transform .2s var(--ut); }
+.sprakval[open] .pil { transform: rotate(180deg); }
+
+.sprakval-lista {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 20;
+  min-width: 13rem; margin: 0; padding: 6px; list-style: none;
+  background: var(--kort); border: 1px solid var(--kant); border-radius: calc(var(--r-litet) * var(--hornskala));
+  box-shadow: 0 16px 40px rgba(70, 45, 25, .16);
+}
+.sprakval-lista a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  color: var(--text); text-decoration: none;
+}
+.sprakval-lista a:hover { background: var(--sand); }
+.sprakval-lista a[aria-current="page"] { background: var(--mint); color: var(--petrol); font-weight: 700; }
+.sprakval-lista a[aria-current="page"]::after {
+  content: ""; width: 6px; height: 11px; margin: -3px 2px 0 0;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* Menyn för mobilen fälls ut under raden, över sidan, med rundade hörn nertill (uppgift 3f). */
+.meny-mobil {
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: calc(100vh - var(--rad-hojd)); overflow-y: auto;
+  padding: 8px var(--kant-ut) 24px;
+  background: var(--papper); border-bottom: 1px solid var(--kant);
+  border-radius: 0 0 calc(var(--r-kort) * var(--hornskala)) calc(var(--r-kort) * var(--hornskala));
+  box-shadow: 0 24px 40px rgba(70, 45, 25, .12);
+}
+.meny-mobil li + li { border-top: 1px solid var(--linje); }
+.meny-mobil a {
+  display: flex; align-items: center; min-height: 52px;
+  font-family: var(--rubrikfont); font-weight: 600; font-size: 1.375rem; letter-spacing: var(--spar-liten);
+  color: var(--text); text-decoration: none;
+}
+.meny-mobil .bara-smal { padding-top: 16px; }
+.meny-mobil .knapp { min-height: 44px; padding: 0 20px; font-family: var(--textfont); font-size: 1rem; letter-spacing: 0; }
+@media (min-width: 375px) { .meny-mobil .bara-smal { display: none; } }
+
+@media (min-width: 62em) {
+  :root { --rad-hojd: 52px; }
+  .glas { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .marke { justify-self: start; margin-right: 0; }
+  .meny { display: block; }
+  .meny ul { display: flex; align-items: center; gap: 2px; }
+  .sidhuvud-hoger { justify-self: end; }
+  .sprak-namn { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .sprakval .pil { display: block; }
+  .sprakval > summary { padding: 0 12px; }
+  .meny-fall { display: none; }
+}
+
+/* --- Innehållet ------------------------------------------------------------------------------------------- */
+main { flex: 1 0 auto; width: 100%; }
+
+.avsnitt { padding: var(--avstand) var(--sida-kant) 0; }
+.avsnitt-huvud { max-width: 48rem; margin-bottom: clamp(36px, 5vw, 64px); }
+.avsnitt-huvud.mitt { margin-inline: auto; text-align: center; }
+.avsnitt-huvud.mitt .ingress { margin-inline: auto; }
+.avsnitt-huvud .etikett { margin: 0; }
+.avsnitt-huvud h2, .fragor-text h2 {
+  margin: 12px 0 16px;
+  /* min(…, 10vw): med 200 % text på 320 px blir rubriken inte större än att orden får plats hela. */
+  font-size: clamp(min(2.25rem, 10vw), 5.4vw, 4.5rem); line-height: 1.04; letter-spacing: var(--spar-mellan);
+}
+html:lang(ja) :is(.avsnitt-huvud h2, .fragor-text h2) { line-height: 1.3; font-size: clamp(min(1.75rem, 9vw), 4vw, 3rem); }
+/* Ingressen (uppgift 3f, som hos Apple): cirka 21 px, Inter Tight 600, grå, med nyckelorden i textfärgen. */
+.ingress {
+  margin: 0; max-width: 34em; font-family: var(--rubrikfont); font-weight: 600;
+  font-size: clamp(1.1875rem, 1.65vw, 1.3125rem); line-height: 1.4; letter-spacing: -.005em; color: var(--gra);
+}
+.ingress .nyckel { color: var(--text); }
+
+/* Långa ord (tyska, franska) avstavas i stället för att gå utanför. Rubriker och siffror avstavas inte i onödan. */
+main p, main li { -webkit-hyphens: auto; hyphens: auto; }
+main h1, main h2 { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word; min-width: 0; }
+main h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+
+/* Knapparna. */
+.knappar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 28px; margin: 30px 0 0; }
+.knapp-stor {
+  display: inline-flex; align-items: center; justify-content: center; max-width: 100%;
+  min-height: 48px; padding: 12px 24px; border-radius: var(--r-pill);
+  background: var(--petrol); color: var(--petrol-text);
+  font-size: 1.0625rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none;
+}
+.knapp-stor:hover { background: var(--petrol-mork); }
+.textlank {
+  display: inline-flex; align-items: center; gap: 2px; min-height: 48px; max-width: 100%;
+  font-size: 1.0625rem; line-height: 1.25; text-decoration: none;
+}
+.textlank:hover { text-decoration: underline; }
+.pil-sida { width: 18px; height: 18px; flex: none; }
+
+/* --- 1. Toppen: stor rubrik i mitten och tre telefoner i en solfjäder ------------------------------------------
+   Banan (svg.bana) fyller hela toppen från sidans överkant, och bågen reser sig lugnt bakom telefonerna. Telefonerna
+   skärs av vid toppens nederkant (overflow-y: clip, så att inget går utanför vågrätt). */
+.topp-avsnitt {
+  position: relative; isolation: isolate; overflow-x: visible; overflow-y: clip;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--rad-hojd) + clamp(56px, 9vw, 104px)) var(--sida-kant) 0;
+  background: linear-gradient(180deg, var(--papper) 0%, var(--topp-mitt) 55%, var(--sand) 100%);
+}
+.topp-bana { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.topp-bana .bana { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* På smala skärmar blir bågen mindre, så att den syns som en båge bakom telefonerna och inte som raka band. */
+.topp-bana .ringar { transform-box: view-box; transform-origin: 720px 1416px; transform: translateY(-210px) scale(.5); }
+@media (min-width: 600px) { .topp-bana .ringar { transform: translateY(-120px) scale(.7); } }
+@media (min-width: 900px) { .topp-bana .ringar { transform: none; } }
+
+/* width: 100% och max-width med 100 %: annars blir rutorna lika breda som det längsta ordet i 200 % text. */
+.topp-text { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 72rem; }
+.topp-text > * { max-width: 100%; }
+.topp-avsnitt .etikett { margin: 0; overflow-wrap: anywhere; }
+.topp-avsnitt h1 {
+  margin: 14px 0 22px;
+  /* min(…, 12vw): med 200 % text på 320 px blir rubriken inte större än att orden får plats hela. */
+  font-size: clamp(min(2.75rem, 12vw), 8.4vw, 7rem); line-height: 1.02; letter-spacing: var(--spar-stor);
+}
+.topp-avsnitt h1 .rad { display: block; }
+html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem, 4.5rem); line-height: 1.25; }
+.topp-avsnitt .ingress { max-width: min(30em, 100%); }
+
+/* Solfjädern (uppgift 3f): tre telefoner renderade i Blender i en bild, med genomskinlig bakgrund och mjuka, varma
+   skuggor inbakade. Ingen ram, skugga eller rundade hörn i css. .fjader (som rorelse.js lyfter när sidan laddas) och
+   .fjader-skarm (som följer scrollen på datorn) står utan transform i vila. På datorn upp till 1040 px bred. På mobilen
+   över hela bredden och lite förstorad (object-fit: cover), så att telefonerna inte blir för små; bildens ruta går
+   aldrig utanför skärmen, och sidotelefonerna skärs av vid skärmens kant som på Apples sidor. */
+.solfjader { position: relative; width: min(100%, 1040px); margin: clamp(36px, 5vw, 60px) 0 0; }
+.fjader, .fjader-skarm { position: relative; }
+.topp-bild { display: block; width: 100%; height: auto; }
+@media (max-width: 599.98px) {
+  .solfjader { width: calc(100% + 2 * var(--sida-kant)); margin-inline: calc(-1 * var(--sida-kant)); }
+  .topp-bild { aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 20%; }
+}
+/* Bildtexten vid telefonerna (uppgift 3h): märkningen av de godkända skisserna, "Skiss – appen är under utveckling",
+   en glaspill med en prick i petrol (som en statuslampa) på telefonernas nederkant. Den ersätter statusraden under
+   knapparna, så att det inte står två gånger. */
+.solfjader figcaption {
+  position: absolute; z-index: 3; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: max-content; max-width: min(calc(100% - 32px), 28rem);
+  padding: 8px 16px; border-radius: var(--r-pill);
+  font-size: .9375rem; line-height: 1.35; color: var(--text); text-align: center;
+}
+.solfjader figcaption::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--petrol); }
+/* På mobilen står bildtexten under telefonerna, så att den inte täcker dem. */
+@media (max-width: 599.98px) {
+  .solfjader figcaption { position: relative; left: auto; bottom: auto; transform: none; margin: 6px auto 24px; }
+}
+
+/* --- 2. Det mörka avsnittet: 38 % mycket stort ---------------------------------------------------------------- */
+.mork { background: var(--natt); color: var(--petrol-text); padding: clamp(96px, 13vw, 168px) var(--sida-kant); text-align: center; }
+.mork-inre { max-width: 54rem; margin: 0 auto; }
+.mork h2 { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; line-height: 1.3; letter-spacing: var(--spar-liten); color: var(--tegel); }
+.mork a { color: var(--petrol-text); }
+.mork :focus-visible { outline-color: var(--tegel); }
+.kallkort { display: flex; flex-direction: column; gap: 10px; }
+.kallkort p { margin: 0; }
+.kort-text { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.siffra {
+  font-family: var(--rubrikfont); font-weight: 700; line-height: 1; letter-spacing: var(--spar-liten);
+  font-size: clamp(min(2.5rem, 14vw), 4vw, 3rem); white-space: nowrap;   /* aldrig bredare än kortet, också i 200 % */
+}
+.kallkort.stort { align-items: center; gap: 22px; margin-top: 14px; }
+.kallkort.stort .siffra { font-size: clamp(min(6rem, 30vw), 17vw, 13.75rem); line-height: .92; letter-spacing: -.045em; color: var(--petrol-text); }
+:lang(ja) .kallkort.stort .siffra { letter-spacing: 0; }
+/* Bredden är bestämd (inte så bred som innehållet), så att texten bryts också med 200 % text på 320 px. */
+.kallkort.stort .kort-text { align-items: stretch; width: min(100%, 34em); gap: 12px; }
+.kallkort.stort .kort-text > p:first-child { font-size: clamp(1.25rem, 2.1vw, 1.625rem); line-height: 1.35; color: var(--mint); }
+.mork .kort-om { color: var(--mint); }
+.mork .kalla { margin-top: 6px; font-size: .9375rem; color: var(--salvia); }
+.kalla a { font-weight: 700; }   /* "et al. 2017" hålls ihop med hårda mellanslag i mallen */
+.kalla-namn { font-weight: 700; }
+.mork .las-mer { width: 100%; margin-top: 32px; }
+.mork .las-mer > summary { margin-inline: auto; color: var(--tegel); }
+.mork .las-mer-text { text-align: left; }
+.mork .las-mer-text > p, .mork .avslut { color: var(--mint); }
+
+/* De andra studierna under "Läs mer": tre fält, inga kort i kortet. */
+.kallkort-rad { display: grid; gap: 12px; margin: 4px 0 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.kallkort-rad .kallkort { padding: 18px 20px; border-radius: calc(var(--r-litet) * var(--hornskala)); background: rgba(246, 243, 236, .06); border: 1px solid var(--linje-ljus); }
+.kallkort-rad .siffra { color: var(--tegel); }
+.kallkort-rad p { color: var(--mint); }
+.kallkort-rad .kalla { color: var(--salvia); font-size: .9375rem; margin-top: auto; padding-top: 4px; }
+.avslut { margin: 0; font-size: .9375rem; }
+
+/* --- "Läs mer ›" (Simon 8 nov: "en mindre knapp läs mer"; sedan uppgift 3f med Apples länkstil) -------------------
+   En <summary> som ser ut som Apples "Learn more ›": 17 px i accentfärgen (petrol, tegel på mörkt), utan ram,
+   bakgrund och understrykning, med en pil som vrids nedåt när texten under är öppen. Tryckytan är 44 px hög (::before),
+   och fokusringen syns. Fungerar med tangentbordet och utan JavaScript. */
+.las-mer { margin-top: 16px; }
+.las-mer > summary {
+  position: relative;
+  display: flex; align-items: center; gap: 2px; width: fit-content; max-width: 100%;
+  padding: 0; border: 0; background: none;
+  font-size: 1.0625rem; font-weight: 400; line-height: 1.3; color: var(--petrol);
+  cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none;
+}
+.las-mer > summary::-webkit-details-marker { display: none; }
+.las-mer > summary::before { content: ""; position: absolute; inset: -12px -8px; }   /* tryckytan */
+.las-mer > summary:hover > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.las-mer > summary:focus-visible { border-radius: 6px; }
+.las-mer[open] > summary .pil-sida { transform: rotate(90deg); }
+.las-mer-text { padding-top: 14px; }
+.las-mer-text > p { margin: 0 0 12px; max-width: 38em; color: var(--dampad); }
+.las-mer-text > :last-child { margin-bottom: 0; }
+.las-mer-text .bockar { margin-top: 0; margin-bottom: 14px; }
+
+/* --- Mikrorörelser (uppgift 3c) -----------------------------------------------------------------------------------
+   Knapparna ger efter när man trycker (scale .97) och lyfter sig 1 px när musen är över dem, och pilen i "Läs mer"
+   nickar åt det håll knappen gör. Bara transform, 0,16 s med en stark ease-out. Lyftet och nicken bara med mus och
+   utan "Minska rörelse". Resten av rörelsen kommer från rorelse.js. */
+.knapp-stor, .glas .knapp, .meny a, :is(.sprakval, .meny-fall) > summary, .las-mer > summary, .spela { transition: transform .16s var(--ut); }
+.knapp-stor:active, .glas .knapp:active, .meny a:active, :is(.sprakval, .meny-fall) > summary:active,
+.las-mer > summary:active, .spela:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .knapp-stor:hover { transform: translateY(-1px); }
+  .knapp-stor:hover:active { transform: translateY(0) scale(.97); }
+  .las-mer:not([open]) > summary:hover .pil-sida, .textlank:hover .pil-sida { transform: translateX(2px); }
+  .las-mer[open] > summary:hover .pil-sida { transform: rotate(90deg) translateX(2px); }
+}
+.pil-sida { transition: transform .16s var(--ut); }
+
+/* --- 3. Så funkar det: tre steg, och på datorn en telefon som står still ---------------------------------------
+   Utan JavaScript, på mobilen och med "Minska rörelse" är stegen tre vanliga block (skärmen till vänster om texten på
+   datorn, under texten på mobilen). rorelse.js lägger till .fast på datorn: då blir stegen ett rutnät där de tre
+   skärmarna ligger på samma plats och står still (sticky) medan texterna scrollas förbi, och skriptet byter skärm. */
+.steg-avsnitt {
+  background: var(--papper);
+  /* Föremålen står i en kvadrat (uppgift 3h): på datorn högst 400 px och så att den ryms på skärmen. */
+  --bild-b: min(400px, calc(100vh - 160px));
+}
+.steg-lista { display: grid; gap: clamp(64px, 9vw, 112px); max-width: 1040px; margin: 0 auto; }
+.steg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+.steg-nr { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .9375rem; font-weight: 700; line-height: 1.3; color: var(--petrol); }
+.steg-siffra {
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid currentColor; font-size: .875rem; line-height: 1;
+}
+.steg h3 { margin: 0 0 12px; font-size: clamp(1.875rem, 3.6vw, 3.125rem); line-height: 1.05; letter-spacing: var(--spar-mellan); }
+html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.375rem); }
+.steg-innehall p { margin: 0; max-width: 30em; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.5; color: var(--dampad); }
+/* Föremålet (uppgift 3h, i stället för telefonens skärm i Blender-ramen från 3f): ett föremål från Blender i en
+   kvadrat, med genomskinlig bakgrund och mjuk skugga inbakad i bilden, så att figuren inte behöver någon ram, skugga
+   eller bakgrund (granskningen av 3f: ingen skugga i css). .skarm är ytan som rorelse.js byter i det fasta läget
+   (namnet är kvar från 3f). object-fit: contain, så att inget skärs av, och bildens ruta är alltid kvadraten (sizes i
+   mallar._STEG_STORLEK). Testet hemsida_steg_foremal provar det, också på pixlarna. */
+.steg-skarm { position: relative; margin: 0; justify-self: center; width: min(300px, 76vw); aspect-ratio: 1; }
+.skarm { position: absolute; inset: 0; }
+.skarm img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 900px) {
+  .steg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 7vw, 96px); }
+  .steg-skarm { grid-column: 1; grid-row: 1; width: var(--bild-b); }
+  .steg-text { grid-column: 2; grid-row: 1; }
+}
+/* Det fasta läget: de tre figurerna ligger på samma plats och står still, och rorelse.js tonar över från ett föremål
+   till nästa (uppgift 3h; skuggan är inbakad i varje bild, så den blir aldrig dubbel). */
+@media screen and (min-width: 900px) {
+  .fast .steg-lista { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 7vw, 96px); row-gap: 0; }
+  .fast .steg { display: contents; }
+  .fast .steg-skarm {
+    grid-column: 1; grid-row: 1 / span 3; align-self: start;
+    position: sticky; top: max(calc(var(--rad-hojd) + 16px), calc(50vh - var(--bild-b) / 2));
+  }
+  .fast .steg-text { grid-column: 2; min-height: calc(var(--bild-b) + 8rem); display: flex; flex-direction: column; justify-content: center; }
+  .fast .steg:nth-child(1) .steg-text { grid-row: 1; }
+  .fast .steg:nth-child(2) .steg-text { grid-row: 2; }
+  .fast .steg:nth-child(3) .steg-text { grid-row: 3; }
+}
+
+/* --- 4. Höjdpunkterna (uppgift 3f, som "Get the highlights." på Apples sidor) ------------------------------------
+   Ett mörkt avsnitt (#0B1D1E) med stora mediakort i en rad: cirka 880 × 540 på datorn och nästan hela bredden på
+   mobilen, så att nästa kort syns i kanten. Rubriken står överst i kortet och bilden under. Bara raden scrollar
+   (scroll-snap), aldrig sidan. Under raden en mörk pill med en prick per kort och en rund play/paus-knapp. De har hidden
+   i html:en och visas av rorelse.js, som byter kort var 6:e sekund (aldrig med "Minska rörelse"). Den aktiva pricken
+   är en längre stapel som fylls under de 6 sekunderna (bara transform), och fyllningen står still när bytet vilar. */
+.kort-avsnitt {
+  margin-top: var(--avstand); padding: var(--avstand) 0;
+  background: var(--natt); color: var(--petrol-text);
+}
+.kort-avsnitt .avsnitt-huvud { padding-inline: var(--kant-ut); }
+.kort-avsnitt :is(.avsnitt-huvud .etikett, .ingress) { color: var(--gra-mork); }
+.kort-avsnitt .ingress .nyckel { color: var(--petrol-text); }
+.kort-avsnitt :focus-visible { outline-color: var(--tegel); }
+.kortrad {
+  position: relative;
+  display: flex; gap: clamp(14px, 1.6vw, 22px);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--sida-kant);
+  padding: 6px var(--sida-kant) 10px;
+  scrollbar-width: thin; scrollbar-color: rgba(246, 243, 236, .3) transparent;
+}
+/* Med JavaScript styr prickarna raden, och rullningslisten göms som hos Apple. Utan JavaScript syns den. */
+.kort-avsnitt:has(.hojd-styr:not([hidden])) .kortrad { scrollbar-width: none; }
+.kort-avsnitt:has(.hojd-styr:not([hidden])) .kortrad::-webkit-scrollbar { display: none; }
+.kortrad:focus-visible { outline-offset: -3px; border-radius: var(--r-stor); }
+.appkort {
+  position: relative; overflow: hidden;
+  flex: 0 0 min(880px, calc(100% - 24px)); min-height: clamp(460px, 124vw, 540px);
+  display: flex; flex-direction: column;
+  padding: clamp(26px, 3.4vw, 44px) clamp(24px, 3.6vw, 48px) 0;
+  border-radius: calc(var(--r-kort) * var(--hornskala));
+  color: var(--text);
+  scroll-snap-align: start;
+}
+.appkort-text { display: flex; flex-direction: column; gap: 10px; max-width: 34rem; }
+.appkort .etikett { margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+.appkort h3 { margin: 2px 0 0; font-size: clamp(min(1.625rem, 8vw), 2.8vw, 2.5rem); line-height: 1.06; letter-spacing: var(--spar-mellan); }
+.appkort-text > p:not(.etikett) { margin: 0; max-width: 30em; color: var(--dampad); }
+/* Föremålen från Blender (uppgift 3h): alla lika höga (--foremal-h), så att de ser lika stora ut fast formen skiljer.
+   Bredden blir höjden gånger bildens form, och sizes i mallar._kort_storlek räknas på samma sätt. Ett brett föremål
+   får aldrig bli bredare än kortet (object-fit: contain), och skuggan är inbakad i bilden. */
+.appkort-bild {
+  --foremal-h: clamp(190px, 58vw, 300px);
+  margin-top: auto; padding: 20px 0 clamp(20px, 3vw, 36px); display: flex; justify-content: center; align-items: flex-end;
+}
+.appkort-bild img { display: block; height: var(--foremal-h); width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
+.appkort-logg { background: var(--topp-ljus); }
+.appkort-kamera { background: var(--petrol); color: var(--petrol-text); }
+.appkort-kamera .etikett { color: rgba(246, 243, 236, .8); }
+.appkort-kamera .appkort-text > p:not(.etikett) { color: var(--mint); }
+.appkort-klubb { background: var(--salvia-ljus); }
+.appkort-ai { background: var(--kort); border: 1px solid var(--kant); }
+
+/* Prickarna och play/paus: en fast mörk yta (som Apples rgba(42, 42, 45, .72)) med ljusa prickar. Rättningsrunda 1 av
+   3f: ytan är den färg som det mörka glaset gav över #0B1D1E, men fast och utan backdrop-filter på alla bredder. Då ser
+   den likadan ut med och utan "minska genomskinlighet" (förut fast petrol, där prickarna bara fick 2,73:1), prickarna
+   och den aktiva stapelns spår har 3,5:1 mot den (WCAG 1.4.11, testet hemsida_hojd_kontrast), och mobilen slipper
+   räkna glaset. */
+.hojd-styr { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 26px auto 0; padding-inline: var(--kant-ut); }
+.hojd-styr[hidden] { display: none; }
+.hojd-styr :is(.prickar, .spela) {
+  --fast: rgb(32, 57, 58);
+  background-color: var(--fast);
+  border: 1px solid rgba(246, 243, 236, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 10px 30px rgba(0, 0, 0, .25);
+}
+.prickar { display: flex; align-items: center; min-height: 56px; padding: 0 14px; border-radius: var(--r-pill); }
+.prick { position: relative; display: grid; place-items: center; width: 24px; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.prick::before { content: ""; width: 8px; height: 8px; border-radius: var(--r-pill); background: rgba(246, 243, 236, .45); transition: background-color .16s var(--ut); }
+.prick:hover::before { background: rgba(246, 243, 236, .75); }
+.prick:focus-visible { border-radius: var(--r-pill); outline-offset: 0; }
+.prick[aria-current="true"] { width: 52px; }
+.prick[aria-current="true"]::before { width: 36px; }
+.prick[aria-current="true"]::after {
+  content: ""; position: absolute; left: 8px; top: 18px; width: 36px; height: 8px; border-radius: var(--r-pill);
+  background: var(--petrol-text); transform-origin: left center;
+}
+.hojd-styr:is([data-lage="spelar"], [data-lage="pausad"]) .prick[aria-current="true"]::after { animation: hojd-fyll 6s linear both; }
+.hojd-styr:is([data-lage="pausad"], [data-vilar]) .prick[aria-current="true"]::after { animation-play-state: paused; }
+@keyframes hojd-fyll { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.spela {
+  display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 50%;
+  color: var(--petrol-text); cursor: pointer;
+}
+.spela svg { width: 22px; height: 22px; }
+.hojd-styr[data-lage="spelar"] .ikon-spela, .hojd-styr:not([data-lage="spelar"]) .ikon-paus { display: none; }
+
+/* --- 5. Ingångarna: tre spalter utan lådor, med en tunn linje överst --------------------------------------------- */
+.vagar { display: grid; gap: 48px clamp(28px, 4vw, 56px); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .vagar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #unga { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .vagar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #unga { grid-column: auto; }
+}
+.vag { display: flex; flex-direction: column; min-width: 0; padding-top: 24px; border-top: 1px solid var(--linje); }
+.vag .etikett { margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+.vag h3 { margin: 10px 0 0; font-size: clamp(1.625rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: var(--spar-mellan); }
+.vag-ingress { margin: 12px 0 0; color: var(--dampad); }
+.vag-fot { margin: 18px 0 0; color: var(--dampad); }
+.vag-fot a { font-weight: 700; overflow-wrap: anywhere; }
+.vag > .las-mer { margin-top: auto; padding-top: 20px; }
+
+.bockar { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.bockar li { position: relative; padding-left: 30px; }
+.bockar li::before {
+  content: ""; position: absolute; left: 6px; top: .3em;
+  width: 7px; height: 13px; border: solid var(--petrol); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+
+/* --- 6. Planerna: fyra kort i glas (en riktig tabell för skärmläsare) -------------------------------------------
+   Varje rad i tabellen är ett kort. Kolumnhuvudet är visuellt dolt (.dold) men läses av skärmläsare, och etiketterna i
+   korten har aria-hidden. Pro är markerad med en kant i petrol. */
+.pris-avsnitt {
+  background:
+    radial-gradient(36% 40% at 8% 62%, rgba(169, 194, 179, .42), transparent 70%),
+    radial-gradient(36% 40% at 92% 70%, rgba(227, 184, 152, .4), transparent 70%);
+}
+.pristabell, .pristabell tbody, .pristabell tr, .pristabell th, .pristabell td { display: block; }
+.pristabell { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+.pristabell th, .pristabell td { -webkit-hyphens: auto; hyphens: auto; padding: 0; }
+.pristabell tbody { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .pristabell tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pristabell tbody { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+.pristabell tr.plan { display: flex; flex-direction: column; gap: 14px; padding: 28px 24px 26px; border-radius: calc(var(--r-kort) * var(--hornskala)); }
+.pristabell tr.vald { outline: 2px solid var(--petrol); outline-offset: -1px; }
+.pristabell td { padding-top: 14px; border-top: 1px solid var(--linje); }
+.pristabell td:first-of-type { padding-top: 0; border-top: 0; }
+.plan-namn { display: block; font-family: var(--rubrikfont); font-weight: 600; font-size: 1.5rem; line-height: 1.15; letter-spacing: var(--spar-liten); }
+.plan-vem, .pris-under { display: block; margin-top: 4px; font-size: .9375rem; font-weight: 400; line-height: 1.4; color: var(--dampad); }
+.pris { display: block; font-family: var(--rubrikfont); font-weight: 700; font-size: 1.5rem; line-height: 1.2; letter-spacing: var(--spar-liten); color: var(--petrol); }
+.cell-namn { display: block; margin-bottom: 2px; font-size: .875rem; font-weight: 700; color: var(--svag); }
+.ai { display: block; }
+
+.pris-moms { margin: 18px 0 0; font-size: .9375rem; color: var(--dampad); }
+.pris-not { margin-top: 32px; max-width: 42em; }
+.pris-not h3 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.2; letter-spacing: var(--spar-liten); font-weight: 600; }
+.pris-not > p { margin: 0; color: var(--dampad); }
+
+/* --- 7. Merch kommer snart: ett brett band i sand, utan låda -------------------------------------------------------
+   Sedan uppgift 3h produktbilderna från gamla hemsidan (nio, alla 4:3): tre i bredd på datorn och två på mobilen,
+   där den sista står ensam i mitten. Inga priser, knappar eller hover: inget här går att klicka på, eftersom butiken
+   inte är öppen. Antalet bilder i bredd räknas i em med en containerfråga på bandet (em = bandets textstorlek), så att
+   de blir färre med stor text. */
+.merch {
+  margin: var(--avstand) 0 0; padding: clamp(64px, 9vw, 112px) var(--sida-kant);
+  background: var(--sand);
+  display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center;
+}
+.merch .etikett { margin: 0; }
+.merch h2 { margin: 10px 0 10px; font-size: clamp(min(2rem, 9vw), 4vw, 3.25rem); line-height: 1.05; letter-spacing: var(--spar-mellan); }
+.merch-mening { margin: 0; max-width: 30em; color: var(--dampad); }
+.merch-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 712px) { .merch-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .merch { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; } }
+@supports (container-type: inline-size) {
+  .merch { container-type: inline-size; }
+  .merch-lista { grid-template-columns: minmax(0, 1fr); }
+  @container (min-width: 16em) { .merch-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (min-width: 40em) { .merch-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* Två i bredd: den sista (nionde) står ensam i mitten i stället för till vänster. */
+  @container (min-width: 16em) and (max-width: 39.99em) {
+    .merch-sak:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 14px) / 2); }
+  }
+}
+.merch-sak figure { margin: 0; }
+.merch-sak img { display: block; width: 100%; height: auto; border-radius: var(--r-litet); }
+.merch-sak figcaption {
+  margin-top: 10px; font-size: .9375rem; line-height: 1.3;
+  -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere;
+}
+.merch-namn { font-weight: 700; }
+.merch-tagg { color: var(--dampad); }
+
+/* --- 8. Vanliga frågor: <details> med tunna linjer, utan låda --------------------------------------------------- */
+.fragor-avsnitt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+.fragor-text .etikett { margin: 0; }
+.fragor-fot { margin: 0; max-width: 28em; color: var(--dampad); }
+.fragor-fot a { font-weight: 700; overflow-wrap: anywhere; }
+.fragor-lista { border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+.fraga + .fraga { border-top: 1px solid var(--linje); }
+.fraga summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 18px 4px; cursor: pointer; list-style: none;
+  font-family: var(--rubrikfont); font-weight: 600; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.3; letter-spacing: var(--spar-liten);
+}
+.fraga summary::-webkit-details-marker { display: none; }
+.fraga summary > span { min-width: 0; -webkit-hyphens: auto; hyphens: auto; }
+.fraga summary:hover > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.fraga summary:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.fraga .pil { width: 18px; height: 18px; color: var(--petrol); }
+.fraga[open] .pil { transform: rotate(180deg); }
+.fraga > p { margin: 0; padding: 0 4px 22px; max-width: 40em; color: var(--dampad); }
+:lang(ja) .fraga summary { word-break: auto-phrase; }
+@media (min-width: 900px) {
+  .fragor-avsnitt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 72px; }
+}
+
+/* --- 9. Värderingar: ett lugnt uttalande i mitten, utan låda ------------------------------------------------------ */
+.varderingar {
+  width: min(100% - 2 * var(--kant-ut), 52rem); margin: var(--avstand) auto 0;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+}
+.varderingar .etikett { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+.varderingar h2 { margin: 0; font-size: clamp(min(2rem, 9vw), 4.4vw, 3.5rem); line-height: 1.06; letter-spacing: var(--spar-mellan); }
+.varderingar-text { margin: 0; max-width: 32em; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--dampad); }
+
+/* --- 10. Väntelistan (uppgift L1): en mejlknapp i mitten, adressen i text och att inget sparas --------------------- */
+.vantelista .avsnitt-huvud { margin-bottom: 0; }
+.vantelista .knappar { margin-top: 26px; }
+.vantelista-adress { margin: 18px auto 0; max-width: 34em; color: var(--dampad); }
+.vantelista-adress a { font-weight: 700; overflow-wrap: anywhere; }
+.vantelista-skydd { margin: 8px auto 0; max-width: 34em; font-size: .9375rem; color: var(--dampad); }
+
+/* --- Textsidorna (uppgift L1): integritet, kontakt och 404, en spalt med tunna linjer mellan delarna ---------------- */
+.textsida { max-width: calc(48rem + 2 * var(--sida-kant)); margin-inline: auto; }
+.textsida h1 {
+  margin: 12px 0 16px; font-size: clamp(min(2.25rem, 10vw), 5.4vw, 4rem); line-height: 1.04; letter-spacing: var(--spar-mellan);
+  -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word;
+}
+html:lang(ja) .textsida h1 { line-height: 1.3; font-size: clamp(min(1.75rem, 9vw), 4vw, 2.75rem); }
+.textsida .avsnitt-huvud { margin-bottom: clamp(28px, 4vw, 48px); }
+.textsida-delar { border-top: 1px solid var(--linje); }
+.textsida-del { padding: 24px 0; border-bottom: 1px solid var(--linje); }
+.textsida-del h2 { margin: 0 0 10px; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: var(--spar-liten); }
+.textsida-del p { margin: 0 0 10px; max-width: 40em; color: var(--dampad); }
+.textsida-del p:last-child { margin-bottom: 0; }
+.textsida-del a { font-weight: 700; overflow-wrap: anywhere; }
+.textsida-delar > .liten { margin: 20px 0 0; }
+.kontakt-epost { font-size: clamp(1.125rem, 2vw, 1.375rem); }
+.kontakt-lista { list-style: none; margin: 0; padding: 0; }
+.kontakt-lista a { display: inline-block; padding: 10px 0; }
+.kontakt-lista .konto { color: var(--dampad); font-weight: 400; }
+.knappar.vanster { justify-content: flex-start; }
+.fel404 .textsida + .textsida { padding-top: clamp(32px, 5vw, 56px); }
+
+/* Avsnitten som menyn och knapparna leder till hamnar inte under glasraden (scroll-padding-top på html). */
+
+/* --- Sidfoten ----------------------------------------------------------------------------------------------- */
+.sidfot { margin-top: var(--avstand); padding: 56px var(--kant-ut) 32px; background: var(--sand); }
+.sidfot-inre { max-width: var(--bredd); margin: 0 auto; display: grid; gap: 28px; }
+.sidfot-om p { margin: 0 0 8px; max-width: 32em; }
+.sidfot-marke { font-family: var(--rubrikfont); font-weight: 600; font-size: 1.5rem; line-height: 1.2; letter-spacing: var(--spar-liten); }
+.sidfot .etikett { margin: 0 0 4px; font-size: 1.0625rem; }
+.sidfot ul { list-style: none; margin: 0; padding: 0; }
+.sidfot li a { display: inline-block; padding: 10px 0; overflow-wrap: anywhere; }
+.sidfot .konto { color: var(--dampad); }
+.liten { font-size: .9375rem; color: var(--dampad); }
+.sidfot-rad {
+  max-width: var(--bredd); margin: 28px auto 0; padding-top: 18px;
+  border-top: 1px solid var(--tabellhuvud); font-size: .9375rem; color: var(--dampad);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
+}
+.sidfot-rad p { margin: 0; }
+.sidfot .sidfot-sidor { display: flex; flex-wrap: wrap; gap: 0 20px; }
+@media (min-width: 720px) {
+  .sidfot-inre { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+
+/* --- Utskrift (granskningen av 3c) ---------------------------------------------------------------------------------
+   Det som rorelse.js ännu inte har tonat in (det står med opacity 0 tills det kommer in i bild) syns ändå på papperet,
+   och inget är förskjutet. Stegens fasta läge gäller bara skärmen (@media screen), så på papper är stegen tre block. */
+@media print {
+  :is(.avsnitt-huvud > *, .appkort, .vag, .pristabell tr, .pris-moms, .pris-not, .merch-text > *, .merch-sak,
+      .fragor-text > *, .fragor-lista, .varderingar, #topp .fjader, #topp .fjader-skarm, .steg, .steg-text,
+      .steg-skarm, .skarm, .steg-innehall, .steg-innehall > *, #vetenskap h2, #vetenskap .kort-text) {
+    opacity: 1 !important; transform: none !important;
+  }
+  .topp-bana .ringar circle { transform: none !important; stroke-dasharray: none !important; }
+  .sidhuvud { position: absolute; }
+}
+
+/* --- Minska rörelse ------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
