@@ -1,0 +1,4 @@
+Contact: mailto:info@indoordistance.com
+Expires: 2027-11-28T00:00:00Z
+Preferred-Languages: sv, en
+Canonical: https://indoordistance.com/.well-known/security.txt
