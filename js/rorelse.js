@@ -5,10 +5,10 @@
      (moturs, från höger till vänster över bågen) och den innersta först.
    - Toppen: de två telefonerna bakom hemskärmen tonas in. På datorn fälls de ut från mitten (solfjädern) och rör sig
      lite i olika takt när man scrollar förbi toppen. På mobilen tonas de bara in, utan transform.
-   - Rubriker och kort tonas upp och glider 16 px när de kommer in i bild (0,5 s, power2.out, 0,08 s mellan dem, högst
-     sex åt gången), bara från 761 px. På mobilen står de direkt: en ScrollTrigger-punkt per kort kostade för mycket
-     på långsamma telefoner (granskningen av 3e). Flyttas fokus in i ett kort som inte har kommit in än, syns det
-     direkt.
+   - Rubriker och kort tonas upp och glider när de kommer in i bild (16 px på datorn och 12 px på mobilen, 0,5 s,
+     0,07 s mellan dem), på alla bredder sedan Simon 4 dec. Skriptet sätter klasser en gång per bild när man scrollar,
+     och CSS-övergångar i kompositorn gör rörelsen, så den flyter också på en långsam telefon. Flyttas fokus in i ett kort som inte har
+     kommit in än, syns det direkt.
    - "Så funkar det" (bara på datorn, från 900 px): klassen "fast" gör att telefonen står still (sticky i sida.css)
      medan stegen scrollas förbi. Det steg vars text står mitt på skärmen lyser upp, de andra tonas ned (men klarar
      ändå AA), och bilden byts till stegets. Står tangentbordets fokus i ett steg (till exempel "Läs mer" i
@@ -26,6 +26,8 @@
    Utan GSAP och också med "Minska rörelse" (det är beteende, inte rörelse): höjdpunkterna i "Allt i en app" (uppgift
    3f) får prickar och play/paus, och menyn för mobilen stängs när man väljer en länk eller trycker Esc. Korten byts av
    sig själva bara när rörelse är tillåten.
+
+   - Telefonerna i toppen snurrar in när bilderna är laddade: det sköter js/topp.js (Simon 4 dec).
 
    Regler (briefen): bara transform och opacity animeras. Inget göms i html eller css, startläget sätts här, så sidan
    är hel om skripten inte laddas. All rörelse ligger i gsap.matchMedia() med (prefers-reduced-motion: no-preference):
@@ -270,12 +272,10 @@
 
   var MJUK = "power2.out";
   var DATOR = "(min-width: 900px)";
-  // Korten tonas in och glider bara på större skärmar (granskningen av 3c och 3e). På mobilen står de direkt.
-  var GLID = "(min-width: 761px)";
   // Rubrikerna och korten som tonas upp när de kommer in i bild, i sidans ordning. Stegen i "Så funkar det" bara när
   // de är vanliga block (inte i det fasta läget, där de styrs av stegen()).
   var KORT = ["#vetenskap h2", "#vetenskap .kallkort.stort .kort-text", ".avsnitt-huvud > *", ".appkort", ".vag",
-              ".pristabell tr", ".pris-moms", ".pris-not", ".merch-text > *", ".merch-sak", ".fragor-text > *",
+              ".pristabell tr", ".pris-moms", ".pris-not", ".fragor-text > *",
               ".fragor-lista", ".varderingar"];
   // Stegen som inte är aktiva tonas ned så mycket att texten ändå klarar AA (rubriken är stor text, 3:1; texten 4,5:1).
   var NEDTONAD = { rubrik: 0.55, text: 0.84 };
@@ -333,13 +333,8 @@
     window.requestAnimationFrame(function () { linjer.forEach(stadaCirkel); });
   }
 
-  // Solfjädern (uppgift 3f: en bild från Blender med de tre telefonerna): på datorn lyfter den 40 px och växer från
-  // 97 % när sidan laddas. Den tonas aldrig (den syns direkt, ingen fördröjd LCP), och på mobilen står den still.
-  function solfjader(medGlid) {
-    var fjader = document.querySelector("#topp .fjader");
-    if (!fjader || !medGlid || !farGommas(fjader)) return;
-    gsap.from(fjader, { y: 40, scale: 0.97, duration: 1, ease: "power3.out", delay: 0.15, clearProps: "all" });
-  }
+  // Solfjädern snurrar in när sidan laddas (Simon 3 dec), men det sköter sida.css (@keyframes snurr-*): då startar
+  // rörelsen när sidan ritas, utan blink och också utan JavaScript. Här finns bara scrollen på datorn.
 
   // På datorn följer telefonerna scrollen lite när man scrollar förbi toppen (skärmen inuti, så att det inte krockar
   // med lyftet när sidan laddas).
@@ -486,37 +481,107 @@
     };
   }
 
-  // Rubriker och kort tonas upp och glider 16 px när de kommer in i bild. Körs bara från 761 px (se mm.add nedan).
-  // Flyttas fokus in i ett kort som inte har kommit in än (Tab), syns det direkt.
+  // Rubriker och kort tonas upp och glider när de kommer in i bild, på alla bredder (Simon 4 dec: "animationer faktiskt
+  // fungerar ... Allt laggar"). Förut var det en GSAP-tween och en ScrollTrigger-punkt per kort, och därför bara från
+  // 761 px. Nu sätter skriptet bara klasser (sida.css: in-vantar, in-syns och in-d1–in-d5 för väntan mellan korten),
+  // och CSS-övergångar av opacity och transform gör rörelsen i webbläsarens kompositor, så den flyter också när sidan
+  // har mycket att göra. Inga inline-stilar, och klasserna tas bort när kortet har kommit in.
+  // När något kommer in avgörs en gång per bild när man scrollar (requestAnimationFrame): allt som inte har kommit in
+  // och vars överkant är ovanför 92 % av skärmens höjd kommer in, också det man har hoppat förbi (en länk längre ner,
+  // en snabb scroll, omladdning mitt på sidan). En IntersectionObserver missade det man hoppade förbi (fel hittat 4 dec).
+  // Läsningarna görs före klassbytena, så att webbläsaren aldrig behöver räkna om sidan mitt i. När allt har kommit in
+  // slutar skriptet lyssna. Det som redan syns när sidan har ritats gömms aldrig (farGommas), och flyttas fokus in i ett
+  // kort som inte har kommit in än syns det direkt.
   function inIBild(fastaSteg) {
-    var kort = alla(KORT.concat(fastaSteg ? [] : [".steg"]).join(", ")).filter(farGommas);
+    // Tabellhuvudet i planerna är visuellt dolt och kommer aldrig in i bild, så det får aldrig gömmas.
+    var kort = alla(KORT.concat(fastaSteg ? [] : [".steg"]).join(", ")).filter(farGommas)
+      .filter(function (el) { return !el.closest("thead"); });
     if (!kort.length) return null;
-    var visade = [];
-    gsap.set(kort, { opacity: 0, y: 16 });
-    ScrollTrigger.batch(kort, {
-      start: "clamp(top 88%)", once: true, interval: 0.1, batchMax: 6,
-      onEnter: visa
-    });
-    function visa(grupp) {
-      grupp.filter(function (el) { return visade.indexOf(el) < 0; }).forEach(function (el, i) {
-        visade.push(el);
-        gsap.to(el, { opacity: 1, y: 0, duration: 0.5, ease: MJUK, delay: i * 0.08, clearProps: "all" });
-      });
+    var kvar = kort.slice();
+    var DROJ = ["in-d1", "in-d2", "in-d3", "in-d4", "in-d5"];
+    var timers = [];
+    var bild = 0;
+    var hela = false;   // nästa koll visar allt som syns alls, inte bara det ovanför gränsen
+
+    function stada(el) {
+      el.classList.remove("in-vantar", "in-syns");
+      DROJ.forEach(function (k) { el.classList.remove(k); });
     }
-    // Det som redan syns när sidan laddas (rubriken överst på integritets- och kontaktsidan, uppgift L1) tonas in
-    // direkt. clamp() lägger starten på 0 för det som står högst upp, och då startar ScrollTrigger det först när man
-    // scrollar, så att rubriken annars var osynlig tills dess.
-    window.requestAnimationFrame(function () { visa(kort.filter(synligNu)); });
+    function ut(el) {
+      var i = kvar.indexOf(el);
+      if (i < 0) return false;
+      kvar.splice(i, 1);
+      if (!kvar.length) sluta();
+      return true;
+    }
+    function visa(el, nr) {
+      if (!ut(el)) return;
+      if (nr > 0) el.classList.add(DROJ[Math.min(nr, DROJ.length) - 1]);
+      el.classList.add("in-syns");
+      var klar = function (e) {
+        if (e && (e.target !== el || e.propertyName !== "opacity")) return;
+        el.removeEventListener("transitionend", klar);
+        stada(el);
+      };
+      el.addEventListener("transitionend", klar);
+      timers.push(window.setTimeout(klar, 1400));   // om övergången aldrig blir av (fliken dold, utskrift)
+    }
+    // kvar står i dokumentets ordning, så läsningen slutar vid det första som ligger mer än två skärmar under
+    // gränsen: allt efter det ligger ännu längre ner. Då läses bara några få kort per bild, hur lång sidan än är.
+    // Gränsen gäller när man scrollar. Vid start, efter laddningen, vid hopp till ett avsnitt (#om-oss) och när
+    // fönstret ändras visas allt som syns alls (hela), som i den gamla versionen: det man redan ser ska inte vara
+    // osynligt tills man scrollar (uppgift L1, 3 dec; 4 dec stod ett kort 16 px in på skärmen på 404-sidan). Ett kort
+    // under gränsen kommer också in om det syns helt, eller om det syns och sidan inte går att scrolla längre.
+    function koll() {
+      bild = 0;
+      var hojd = window.innerHeight;
+      var grans = hela ? hojd : hojd * 0.92;
+      hela = false;
+      var langt = grans + hojd * 2;
+      var vidSlutet = window.scrollY + hojd >= document.documentElement.scrollHeight - 2;
+      var nya = [];
+      for (var i = 0; i < kvar.length; i++) {
+        var r = kvar[i].getBoundingClientRect();
+        if (r.top < grans || (r.top < hojd && (r.bottom <= hojd || vidSlutet))) nya.push(kvar[i]);
+        else if (r.top > langt) break;
+      }
+      nya.forEach(visa);
+    }
+    function planera() {
+      if (!bild) bild = window.requestAnimationFrame(koll);
+    }
+    function planeraHela() {
+      hela = true;
+      planera();
+    }
+    function sluta() {
+      window.removeEventListener("scroll", planera);
+      window.removeEventListener("resize", planeraHela);
+      window.removeEventListener("load", planeraHela);
+      window.removeEventListener("hashchange", planeraHela);
+      document.removeEventListener("focusin", fokus);
+    }
     function fokus(e) {
-      kort.forEach(function (el) {
-        if (visade.indexOf(el) >= 0 || !el.contains(e.target)) return;
-        visade.push(el);
-        gsap.killTweensOf(el);
-        gsap.set(el, { opacity: 1, y: 0, clearProps: "all" });
+      kvar.slice().forEach(function (el) {
+        if (!el.contains(e.target)) return;
+        ut(el);
+        stada(el);
       });
     }
+
+    kort.forEach(function (el) { el.classList.add("in-vantar"); });
+    window.addEventListener("scroll", planera, { passive: true });
+    window.addEventListener("resize", planeraHela);
+    window.addEventListener("load", planeraHela);
+    window.addEventListener("hashchange", planeraHela);
     document.addEventListener("focusin", fokus);
-    return function () { document.removeEventListener("focusin", fokus); };
+    planeraHela();
+    return function () {
+      sluta();
+      if (bild) window.cancelAnimationFrame(bild);
+      timers.forEach(window.clearTimeout);
+      kort.forEach(stada);
+    };
   }
 
   // 38 % räknas upp från 0 när siffran syns. Bara siffran i span:en med aria-hidden byts, så att en skärmläsare hela
@@ -605,17 +670,15 @@
   // dras förbi 761 eller 900 px) städas allt bort och körs igen med de nya villkoren. Stegens fasta läge sätts först,
   // eftersom det ändrar sidans höjd och de andra ScrollTrigger-punkterna räknas efter det.
   var mm = gsap.matchMedia();
-  mm.add({ rorelse: "(prefers-reduced-motion: no-preference)", dator: DATOR, glid: GLID }, function (ctx) {
+  mm.add({ rorelse: "(prefers-reduced-motion: no-preference)", dator: DATOR }, function (ctx) {
     var c = ctx.conditions;
     if (!c.rorelse) return undefined;
     var stada = [];
     if (c.dator) stada.push(stegen());
     ritaBanan();
-    solfjader(c.dator);
     if (c.dator) solfjaderDjup();
-    // Korten tonas in bara från 761 px. På mobilen står de direkt (granskningen av 3e: 41 ScrollTrigger-punkter vid
-    // start gjorde att var fjärde bild tog över 20 ms på en långsam telefon).
-    if (c.glid) stada.push(inIBild(c.dator));
+    // Korten tonas in på alla bredder (Simon 4 dec), med klasser och CSS i stället för en ScrollTrigger-punkt per kort (granskningen av 3e: 41 punkter vid start var för tungt på en långsam telefon).
+    stada.push(inIBild(c.dator));
     stada.push(raknaUpp(), oppnaOchStang(), rensaTelefonerna, rensaBanan);
     return function () { stada.forEach(function (f) { if (f) f(); }); };
   });

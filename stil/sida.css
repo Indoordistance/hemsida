@@ -9,7 +9,7 @@
    etiketterna och ingresserna som Apples (grå, 600, vanlig skrift).
    Uppgift 3h (Simon 27 och 28 nov): telefonerna i toppen visar de godkända skisserna med bildtexten "Skiss – appen är
    under utveckling", föremål från Blender ersätter de ritade bilderna i korten och telefonens skärmar i stegen (ingen
-   ram längre), och merchen är produktbilderna från gamla hemsidan.
+   ram längre). Merchen är borttagen sedan Simon 4 dec.
    Alla färgpar för text klarar WCAG AA (4,5:1, stor text 3:1), också i det mörka avsnittet. Glaset (backdrop-filter)
    finns bara där webbläsaren klarar det (@supports) och blir en fast yta med "minska genomskinlighet". Inga
    style-attribut i html: CSP:n tillåter bara den här filen. Rörelsen kommer från js/rorelse.js (GSAP). Här finns bara
@@ -70,13 +70,23 @@
   --avstand: clamp(88px, 12vw, 160px);                            /* mellan avsnitten: mycket luft */
   --rad-hojd: 48px;           /* glasraden överst */
 
-  /* Glaset: en ljus, genomskinlig yta som gör bakgrunden suddig och lite mer mättad, en ljus kant och en ljus linje
-     överst. --yta och --fast kan ändras per yta. */
-  --glas-yta: rgba(251, 249, 244, .58);
-  --glas-kant: rgba(255, 255, 255, .78);
-  --glas-ljus: inset 0 1px 0 rgba(255, 255, 255, .95);
-  --glas-filter: blur(24px) saturate(1.6);
-  --glas-skugga: 0 18px 44px rgba(90, 60, 30, .12);
+  /* Glaset: samma som appens glas på webben (Simon 4 dec: "gör riktigt glass som i appen"; expo/src/delar/Glas.tsx,
+     expo/src/stil/tokens.ts och expo-blur på webben). Frostat glas är vitt med 78 % (appens BlurView 55 "light"
+     med vitt 62 % ovanpå), oskärpa 11 px och mättnad 180 %. Kanten är vit (överkanten 95 %, vänsterkanten 80 %,
+     resten 55 %), med en ljus linje överst, en ljus glöd i nederkanten och appens varma skugga. Petrolglaset
+     (knapparna, appens huvudknapp) är petrol med 95 % över oskärpa 6 px. --yta och --fast kan ändras per yta. */
+  --glas-yta: rgba(254, 254, 254, .78);
+  --glas-kant: rgba(255, 255, 255, .55);
+  --glas-kant-over: rgba(255, 255, 255, .95);
+  --glas-kant-vanster: rgba(255, 255, 255, .8);
+  --glas-ljus: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -10px 18px -14px rgba(255, 255, 255, .7);
+  --glas-filter: blur(11px) saturate(1.8);
+  --glas-skugga: 0 14px 34px -10px rgba(70, 45, 25, .22), 0 2px 6px rgba(70, 45, 25, .07);
+  --petrolglas: rgba(17, 92, 97, .95);
+  --petrolglas-mork: rgba(10, 70, 73, .95);
+  --petrolglas-filter: blur(6px) saturate(1.8);
+  --petrolglas-ljus: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -6px 14px -8px rgba(0, 0, 0, .25);
+  --petrolglas-skugga: 0 14px 28px -10px rgba(14, 90, 95, .55), 0 2px 6px rgba(14, 90, 95, .18);
   --tryck: rgba(14, 90, 95, .09);
   --ut: cubic-bezier(.23, 1, .32, 1);   /* stark ease-out för mikrorörelserna (uppgift 3c) */
 
@@ -163,6 +173,8 @@ a:hover { text-decoration-thickness: 2px; }
     -webkit-backdrop-filter: var(--glas-filter);
     backdrop-filter: var(--glas-filter);
     border-color: var(--glas-kant);
+    border-top-color: var(--glas-kant-over);
+    border-left-color: var(--glas-kant-vanster);
     box-shadow: var(--glas-ljus), var(--glas-skugga);
   }
 }
@@ -173,6 +185,51 @@ a:hover { text-decoration-thickness: 2px; }
     backdrop-filter: none;
     border-color: var(--kant);
     box-shadow: var(--glas-skugga);
+  }
+}
+
+/* --- Riktigt glas som i appen (Simon 4 dec: "kan vi ha lite riktigt glas i hemsidan också" och "gör riktigt glass
+   som i appen") ------------------------------------------------------------------------------------------------
+   Glaset ovan har appens värden. Det ligger på menyraden överst, planernas fyra kort och bildtexten på telefonerna,
+   knapparna är appens petrolglas (efter .knapp-stor nedan), och de tre studierna i det mörka avsnittet är samma glas
+   i mörkt (appen har bara ljust). Glas syns bara när det finns något bakom det: bakom planerna ligger stilla fläckar i
+   appens bakgrundsfärger (TAPET i expo/src/stil/tokens.ts: leran, gräset och ljusfläckarna) och bakom studierna en svag
+   glöd i petrol och tegel. Fläckarna är skarpa utanför korten och suddiga genom glaset. Inget rör sig. Med "minska
+   genomskinlighet" och utan stöd för backdrop-filter är ytorna fasta (som appens läge "fast"). Kontrasten mäts på
+   riktiga pixlar i hemsida_glas. */
+.pristabell tbody {
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(227, 184, 152, .85) 0 8.5rem, rgba(227, 184, 152, 0) 10.5rem),
+    radial-gradient(circle at 56% 84%, rgba(127, 178, 174, .7) 0 8rem, rgba(127, 178, 174, 0) 10rem),
+    radial-gradient(circle at 88% 24%, rgba(169, 194, 179, .9) 0 7.5rem, rgba(169, 194, 179, 0) 9.5rem),
+    radial-gradient(circle at 40% 30%, rgba(240, 180, 140, .55) 0 4.5rem, rgba(240, 180, 140, 0) 6rem);
+}
+.kallkort-rad {
+  background-image:
+    radial-gradient(circle at 18% 30%, rgba(227, 184, 152, .14) 0 5rem, rgba(227, 184, 152, 0) 6.5rem),
+    radial-gradient(circle at 78% 70%, rgba(46, 140, 146, .24) 0 6rem, rgba(46, 140, 146, 0) 7.5rem);
+}
+/* Det mörka glaset: appens kant och skugga i mörkt. Utan glas en fast yta i samma färg som glaset ger över #0B1D1E. */
+.kallkort-rad .kallkort { background-color: rgb(26, 43, 44); border: 1px solid var(--linje-ljus); }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .kallkort-rad .kallkort {
+    background-color: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: var(--glas-filter);
+    backdrop-filter: var(--glas-filter);
+    border-color: rgba(255, 255, 255, .2);
+    border-top-color: rgba(255, 255, 255, .4);
+    border-left-color: rgba(255, 255, 255, .3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -10px 18px -14px rgba(255, 255, 255, .2),
+      0 14px 34px -10px rgba(0, 0, 0, .5);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .kallkort-rad .kallkort {
+    background-color: rgb(26, 43, 44);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--linje-ljus);
+    box-shadow: none;
   }
 }
 
@@ -203,9 +260,11 @@ a:hover { text-decoration-thickness: 2px; }
 .sidhuvud { position: fixed; z-index: 30; top: 0; left: 0; right: 0; }
 
 .glas {
-  --yta: rgba(246, 243, 236, .74);
+  /* Appens frostade glas (Simon 4 dec). Raden ligger överst, så kanten och glöden sitter i nederkanten, och skuggan är
+     appens lilla skugga och en tunn linje. */
   --fast: var(--papper);
-  --glas-skugga: 0 1px 0 rgba(29, 31, 30, .07);
+  --glas-ljus: inset 0 -1px 0 rgba(255, 255, 255, .9), inset 0 -10px 18px -14px rgba(255, 255, 255, .7);
+  --glas-skugga: 0 1px 0 rgba(29, 31, 30, .06), 0 2px 6px rgba(70, 45, 25, .07);
   position: relative;
   display: flex; align-items: center; gap: 6px;
   min-height: var(--rad-hojd);
@@ -226,7 +285,9 @@ a:hover { text-decoration-thickness: 2px; }
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--r-pill);
   font-size: .875rem; line-height: 1.2; color: var(--text); text-decoration: none; white-space: nowrap;
 }
-.meny a:hover { color: var(--petrol); background: var(--tryck); }
+/* Texten behåller sin färg när musen är över: glasraden är genomskinligare sedan Simon 4 dec, och över det mörka
+   avsnittet klarar petrol inte AA. Den ljusa petrolytan visar var musen är. */
+.meny a:hover { background: var(--tryck); }
 
 /* Väntelistan: en liten pill. Tryckytan är större än pillen (::before). */
 .glas .knapp {
@@ -255,6 +316,59 @@ a:hover { text-decoration-thickness: 2px; }
 .ikon { width: 20px; height: 20px; flex: none; }
 .pil { width: 14px; height: 14px; flex: none; transition: transform .2s var(--ut); }
 .sprakval[open] .pil { transform: rotate(180deg); }
+
+/* --- Klart glas på menyraden, språkvalet och menyknappen (Simon 4 dec: "kan vi inte ha klart glas på vissa delar") --
+   Som appens klara glas (flikraden): vitt med 36 % (appens BlurView 20 "light" med vitt 24 % ovanpå). Språkvalet och
+   menyknappen är små kapslar av klart glas med appens kant och oskärpa 4 px. Raden har oskärpa 20 px (appens flikrad
+   har 4 px, men den ligger över bakgrundsbilden och inte över text): då blir texten som scrollar under raden en mjuk
+   färg och stör inte menyn. Klart glas visar det som ligger under, så js/topp.js känner efter vad som ligger under
+   raden och varje del av den. Över mörka delar (det mörka avsnittet, höjdpunkterna) tonas raden mörk (.pa-mork på
+   raden, .glas), och varje länk och knapp får den textfärg som syns bäst där den står (.pa-mork på den). När det
+   under raden är blandat, ljust och mörkt (en kant mellan avsnitten passerar under raden), är raden appens frostade
+   glas (vitt med 78 %, .blandat) med mörk text, för då klarar texten AA vad som än ligger under (förut föll "Språk" och
+   "Meny" till 4,2:1 när det mörka avsnittets underkant var mitt i raden på mobilen). Utan JavaScript (ingen .klart)
+   är raden frostad som förut, och med "minska genomskinlighet" och utan stöd för backdrop-filter är den fast.
+   Kontrasten mäts på riktiga pixlar i hemsida_klart_glas, också medan varje mörk kant passerar under raden. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media not (prefers-reduced-transparency: reduce) {
+    /* Klasserna (.klart, .pa-mork och .blandat) sitter på raden själv, och färgen och oskärpan sätts direkt. */
+    .glas.klart {
+      background-color: rgba(253, 253, 253, .36);
+      -webkit-backdrop-filter: blur(20px) saturate(1.8);
+      backdrop-filter: blur(20px) saturate(1.8);
+    }
+    .glas.klart.blandat { background-color: var(--glas-yta); }
+    .glas.klart.pa-mork {
+      background-color: rgba(11, 29, 30, .42);
+      border-bottom-color: rgba(255, 255, 255, .18);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .14), inset 0 -10px 18px -14px rgba(255, 255, 255, .12),
+        0 2px 6px rgba(70, 45, 25, .07);
+    }
+    .sidhuvud :is(.sprakval, .meny-fall) > summary {
+      background-color: rgba(253, 253, 253, .36);
+      -webkit-backdrop-filter: blur(4px) saturate(1.8);
+      backdrop-filter: blur(4px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-top-color: rgba(255, 255, 255, .95);
+      border-left-color: rgba(255, 255, 255, .8);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -10px 18px -14px rgba(255, 255, 255, .7),
+        0 2px 6px rgba(70, 45, 25, .07);
+    }
+    .sidhuvud :is(.sprakval, .meny-fall) > summary:hover,
+    .sidhuvud :is(.sprakval, .meny-fall)[open] > summary { background-color: rgba(253, 253, 253, .62); }
+    .glas.klart :is(.sprakval, .meny-fall) > summary.pa-mork {
+      background-color: rgba(255, 255, 255, .12);
+      border-color: rgba(255, 255, 255, .22);
+      border-top-color: rgba(255, 255, 255, .4);
+      border-left-color: rgba(255, 255, 255, .3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+    .glas.klart :is(.sprakval, .meny-fall) > summary.pa-mork:hover,
+    .glas.klart :is(.sprakval, .meny-fall)[open] > summary.pa-mork,
+    .glas.klart .meny a.pa-mork:hover { background-color: rgba(255, 255, 255, .2); }
+    .glas.klart :is(.marke, .meny a, .sprakval > summary, .meny-fall > summary).pa-mork { color: var(--petrol-text); }
+  }
+}
 
 .sprakval-lista {
   position: absolute; right: 0; top: calc(100% + 10px); z-index: 20;
@@ -341,6 +455,21 @@ main h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
   font-size: 1.0625rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none;
 }
 .knapp-stor:hover { background: var(--petrol-mork); }
+/* Knapparna är appens petrolglas (huvudknappen i appen, Simon 4 dec). Utan glas och med "minska genomskinlighet" är de
+   fast petrol som förut. Den vita texten har över 7:1 på petrolglaset. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .knapp-stor, .glas .knapp {
+    background-color: var(--petrolglas);
+    -webkit-backdrop-filter: var(--petrolglas-filter);
+    backdrop-filter: var(--petrolglas-filter);
+    box-shadow: var(--petrolglas-ljus), var(--petrolglas-skugga);
+  }
+  .knapp-stor:hover, .glas .knapp:hover { background-color: var(--petrolglas-mork); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .knapp-stor, .glas .knapp { background-color: var(--petrol); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .knapp-stor:hover, .glas .knapp:hover { background-color: var(--petrol-mork); }
+}
 .textlank {
   display: inline-flex; align-items: center; gap: 2px; min-height: 48px; max-width: 100%;
   font-size: 1.0625rem; line-height: 1.25; text-decoration: none;
@@ -352,7 +481,8 @@ main h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
    Banan (svg.bana) fyller hela toppen från sidans överkant, och bågen reser sig lugnt bakom telefonerna. Telefonerna
    skärs av vid toppens nederkant (overflow-y: clip, så att inget går utanför vågrätt). */
 .topp-avsnitt {
-  position: relative; isolation: isolate; overflow-x: visible; overflow-y: clip;
+  /* overflow-x: clip sedan Simon 3 dec: telefonerna snurrar in från utanför skärmen och får aldrig ge vågrät scroll. */
+  position: relative; isolation: isolate; overflow-x: clip; overflow-y: clip;
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: calc(var(--rad-hojd) + clamp(56px, 9vw, 104px)) var(--sida-kant) 0;
   background: linear-gradient(180deg, var(--papper) 0%, var(--topp-mitt) 55%, var(--sand) 100%);
@@ -385,7 +515,90 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
 .solfjader { position: relative; width: min(100%, 1040px); margin: clamp(36px, 5vw, 60px) 0 0; }
 .fjader, .fjader-skarm { position: relative; }
 .topp-bild { display: block; width: 100%; height: auto; }
+/* De tre lagren (Simon 3 dec) ligger i samma ruta, ovanpå varandra: tillsammans är de solfjädern. */
+.fjader-skarm { display: grid; }
+.fjader-skarm > .topp-bild { grid-area: 1 / 1; }
+
+/* Telefonerna snurrar in en i taget när sidan ritas (Simon 3 dec): vänster och höger från sidorna, sist mitten fram.
+   Bara transform (aldrig opacity: telefonerna syns direkt och är sidans största bild). Varje lager vrids runt sin egen
+   telefons mitt (--mitt-*, uppmätt i lagren). animation-fill-mode: backwards, så att inget transform finns kvar
+   efteråt. Kortare och mindre på mobilen, och inget alls med "Minska rörelse" eller utan JavaScript (scripting), så
+   att de två ser likadana ut, som all annan rörelse på sidan. */
+.lager-vanster { --snurr-mitt: var(--mitt-vanster); }
+.lager-hoger { --snurr-mitt: var(--mitt-hoger); }
+.lager-mitten { --snurr-mitt: var(--mitt-mitten); }
+.fjader-skarm {
+  --mitt-vanster: 24.9% 51.3%; --mitt-mitten: 50% 46.3%; --mitt-hoger: 75.1% 51.3%;
+  --snurr-x: 26%; --snurr-y: 8%; --snurr-vinkel: 34deg; --snurr-tid: 1.25s; --snurr-paus: .28s;
+}
+/* Sedan Simon 4 dec ("animationer faktiskt fungerar") startar snurren när js/topp.js sätter klassen "snurra", och det
+   gör skriptet när alla tre bilderna är avkodade. Förut startade den när sidan ritades, och på ett långsamt nät var den
+   klar innan bilderna kom. Tills dess är telefonerna osynliga (de har ändå inte ritats). Kommer skriptet aldrig syns
+   de ändå efter 3 s (telefon-reserv), och "utan-snurr" (skriptet kom för sent) visar dem direkt utan snurr. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .fjader-skarm:not(.snurra, .utan-snurr) > .topp-bild { opacity: 0; animation: telefon-reserv .01s 3s forwards; }
+  .fjader-skarm.snurra > .topp-bild { transform-origin: var(--snurr-mitt); animation: var(--snurr-tid) cubic-bezier(.16, 1, .3, 1) .08s backwards; }
+  .fjader-skarm.snurra > .lager-vanster { animation-name: snurr-vanster; }
+  .fjader-skarm.snurra > .lager-hoger { animation-name: snurr-hoger; }
+  .fjader-skarm.snurra > .lager-mitten { animation-name: snurr-mitten; animation-delay: var(--snurr-paus); }
+}
+@keyframes telefon-reserv { to { opacity: 1; } }
+@keyframes snurr-vanster {
+  from { transform: translate(calc(-1 * var(--snurr-x)), var(--snurr-y)) rotate(calc(-1 * var(--snurr-vinkel))) scale(.84); }
+  to { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes snurr-hoger {
+  from { transform: translate(var(--snurr-x), var(--snurr-y)) rotate(var(--snurr-vinkel)) scale(.84); }
+  to { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes snurr-mitten {
+  from { transform: translate(0, calc(1.6 * var(--snurr-y))) rotate(calc(-.5 * var(--snurr-vinkel))) scale(.8); }
+  to { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+/* Föremålen från Blender svävar runt telefonerna (Simon 4 dec, efter Whatnots start i 60fps.design): stoppuret och
+   pratbubblan uppe vid sidotelefonerna, kameran och visselpipan längre ned bredvid dem. De står där telefonerna inte är
+   (uppmätt i lagren: sidotelefonerna börjar 7–14 % in från kanten), lite utanför skärmen men aldrig närmare
+   fönsterkanten än 24 px ((100vw - 100%) / 2 är avståndet från skärmen till fönsterkanten). De kommer in när
+   telefonerna snurrar (klassen "snurra", js/topp.js) och gungar sedan sakta upp och ned, olika fort så att de aldrig går
+   i takt. Bara transform och opacity, och inget alls med "Minska rörelse" eller utan JavaScript (då står de stilla).
+   Rörelsen pausas när toppen inte syns (klassen "svav-vila", js/topp.js). */
+.svav-sak {
+  position: absolute; z-index: 1; height: auto; pointer-events: none; transform: rotate(var(--lut));
+  --kant-min: calc(24px - (100vw - 100%) / 2);
+}
+.svav-stoppur { --lut: -9deg; width: clamp(60px, 10%, 112px); left: max(-5%, var(--kant-min)); top: 4%; }
+.svav-pratbubbla { --lut: 7deg; width: clamp(72px, 12.5%, 136px); right: max(-6%, var(--kant-min)); top: 2%; }
+.svav-kamera { --lut: -5deg; width: clamp(72px, 13%, 136px); left: max(-7%, var(--kant-min)); top: 52%; }
+.svav-visselpipa { --lut: 8deg; width: clamp(64px, 12%, 128px); right: max(-6%, var(--kant-min)); top: 60%; }
+.svav-stoppur { --svav-tid: 5.6s; --svav-in: .9s; }
+.svav-pratbubbla { --svav-tid: 6.6s; --svav-in: 1.02s; }
+.svav-kamera { --svav-tid: 7.2s; --svav-in: 1.14s; }
+.svav-visselpipa { --svav-tid: 6.2s; --svav-in: 1.26s; }
+.fjader-skarm { --svav-y: -10px; --svav-vrid: 2.5deg; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .fjader-skarm:not(.snurra, .utan-snurr) > .svav-sak { opacity: 0; animation: telefon-reserv .01s 3s forwards; }
+  .fjader-skarm.snurra > .svav-sak {
+    animation: svav-in .9s cubic-bezier(.16, 1, .3, 1) var(--svav-in) backwards,
+               svav var(--svav-tid) ease-in-out calc(var(--svav-in) + .9s) infinite alternate;
+  }
+  .fjader-skarm.utan-snurr > .svav-sak { animation: svav var(--svav-tid) ease-in-out infinite alternate; }
+  .fjader-skarm.svav-vila > .svav-sak { animation-play-state: paused; }
+}
+@keyframes svav-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) rotate(var(--lut)) scale(.6); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--lut)) scale(1); }
+}
+@keyframes svav {
+  from { transform: translate3d(0, 0, 0) rotate(var(--lut)); }
+  to { transform: translate3d(0, var(--svav-y), 0) rotate(calc(var(--lut) + var(--svav-vrid))); }
+}
 @media (max-width: 599.98px) {
+  .fjader-skarm { --snurr-x: 14%; --snurr-y: 5%; --snurr-vinkel: 22deg; --snurr-tid: .85s; --snurr-paus: .16s; }
+  /* På mobilen fyller telefonerna hela bredden, så bara stoppuret och pratbubblan syns, ovanför sidotelefonerna. */
+  .fjader-skarm { --svav-y: -6px; --svav-vrid: 2deg; }
+  .svav-stoppur { width: 15%; left: 4%; top: -9%; }
+  .svav-pratbubbla { width: 19%; right: 4%; top: -7%; }
+  .svav-kamera, .svav-visselpipa { display: none; }
   .solfjader { width: calc(100% + 2 * var(--sida-kant)); margin-inline: calc(-1 * var(--sida-kant)); }
   .topp-bild { aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 20%; }
 }
@@ -406,7 +619,9 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
 }
 
 /* --- 2. Det mörka avsnittet: 38 % mycket stort ---------------------------------------------------------------- */
-.mork { background: var(--natt); color: var(--petrol-text); padding: clamp(96px, 13vw, 168px) var(--sida-kant); text-align: center; }
+/* En svag glöd i petrol bakom 38 % (Simon 4 dec, riktigt glas), på den mörka färgen. Den har en fast storlek överst,
+   så att den inte når studierna under "Läs mer" (där ligger glöden i .kallkort-rad). */
+.mork { background: radial-gradient(46rem 24rem at 50% 20rem, rgba(14, 90, 95, .5), rgba(14, 90, 95, 0) 72%), var(--natt); color: var(--petrol-text); padding: clamp(96px, 13vw, 168px) var(--sida-kant); text-align: center; }
 .mork-inre { max-width: 54rem; margin: 0 auto; }
 .mork h2 { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; line-height: 1.3; letter-spacing: var(--spar-liten); color: var(--tegel); }
 .mork a { color: var(--petrol-text); }
@@ -435,7 +650,7 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
 
 /* De andra studierna under "Läs mer": tre fält, inga kort i kortet. */
 .kallkort-rad { display: grid; gap: 12px; margin: 4px 0 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
-.kallkort-rad .kallkort { padding: 18px 20px; border-radius: calc(var(--r-litet) * var(--hornskala)); background: rgba(246, 243, 236, .06); border: 1px solid var(--linje-ljus); }
+.kallkort-rad .kallkort { padding: 18px 20px; border-radius: calc(var(--r-litet) * var(--hornskala)); }   /* ytan och kanten: Riktigt glas */
 .kallkort-rad .siffra { color: var(--tegel); }
 .kallkort-rad p { color: var(--mint); }
 .kallkort-rad .kalla { color: var(--salvia); font-size: .9375rem; margin-top: auto; padding-top: 4px; }
@@ -462,6 +677,16 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
 .las-mer-text > p { margin: 0 0 12px; max-width: 38em; color: var(--dampad); }
 .las-mer-text > :last-child { margin-bottom: 0; }
 .las-mer-text .bockar { margin-top: 0; margin-bottom: 14px; }
+/* Underrubriker i de längre "Läs mer" (Simon 4 dec: "man ska få veta allt man behöver"): små rubriker i rubrikfonten,
+   så att den långa texten går att skumma. h4 under ett h3 (stegen, ingångarna, priserna), h3 i #vetenskap och #om-oss. */
+.las-mer-text > :is(h3, h4) {
+  margin: 24px 0 8px; max-width: 38em;
+  font-family: var(--rubrikfont); font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
+  letter-spacing: var(--spar-liten); color: var(--text); text-wrap: balance;
+}
+.las-mer-text > :is(h3, h4):first-child { margin-top: 0; }
+.las-mer-text .bockar { max-width: 38em; }
+.mork .las-mer-text > :is(h3, h4) { color: var(--papper); }
 
 /* --- Mikrorörelser (uppgift 3c) -----------------------------------------------------------------------------------
    Knapparna ger efter när man trycker (scale .97) och lyfter sig 1 px när musen är över dem, och pilen i "Läs mer"
@@ -477,6 +702,34 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
   .las-mer[open] > summary:hover .pil-sida { transform: rotate(90deg) translateX(2px); }
 }
 .pil-sida { transition: transform .16s var(--ut); }
+
+/* --- Musen över (Simon 4 dec: "saker reagerar när man har musen över dem ... lite större eller att de lyser upp,
+   men det ska vara diskret") -----------------------------------------------------------------------------------------
+   Korten lyfter sig några px och lyser upp lite, föremålen från Blender i korten växer 3 % och knapparna får ett mjukt
+   sken. Bara med mus (inte på pekskärmar, där hover fastnar), bara transform, translate, scale och opacity, och 0,25 s.
+   Lyftet är egenskapen translate och inte transform, så att det inte krockar med intoningen i rorelse.js (transform).
+   Skenet är ett ::after-lager med opacity, inte en box-shadow som ändras. Med "Minska rörelse" lyser det bara upp. */
+/* Lagret ligger under texten (z-index -1 i ett eget lager, isolation), så att texten har samma kontrast som förut. */
+.knapp-stor, .pristabell tr.plan, .kallkort-rad .kallkort { position: relative; }
+.knapp-stor, .appkort, .pristabell tr.plan, .kallkort-rad .kallkort { isolation: isolate; }
+.knapp-stor::after, .appkort::after, .pristabell tr.plan::after, .kallkort-rad .kallkort::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .25s var(--ut);
+}
+.knapp-stor::after { box-shadow: 0 10px 24px -10px rgba(14, 90, 95, .7); }
+.appkort::after { background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 55%); }
+.pristabell tr.plan::after { box-shadow: 0 22px 44px -22px rgba(14, 90, 95, .45); }
+.kallkort-rad .kallkort::after { background: rgba(246, 243, 236, .05); }
+.appkort, .pristabell tr.plan, .kallkort-rad .kallkort { transition: translate .25s var(--ut); }
+.appkort-bild img { transition: scale .25s var(--ut); transform-origin: 50% 100%; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.knapp-stor, .appkort, .pristabell tr.plan, .kallkort-rad .kallkort):hover::after { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .appkort:hover, .pristabell tr.plan:hover { translate: 0 -4px; }
+  .kallkort-rad .kallkort:hover { translate: 0 -3px; }
+  .appkort:hover .appkort-bild img { scale: 1.03; }
+}
 
 /* --- 3. Så funkar det: tre steg, och på datorn en telefon som står still ---------------------------------------
    Utan JavaScript, på mobilen och med "Minska rörelse" är stegen tre vanliga block (skärmen till vänster om texten på
@@ -667,41 +920,6 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
 .pris-not h3 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.2; letter-spacing: var(--spar-liten); font-weight: 600; }
 .pris-not > p { margin: 0; color: var(--dampad); }
 
-/* --- 7. Merch kommer snart: ett brett band i sand, utan låda -------------------------------------------------------
-   Sedan uppgift 3h produktbilderna från gamla hemsidan (nio, alla 4:3): tre i bredd på datorn och två på mobilen,
-   där den sista står ensam i mitten. Inga priser, knappar eller hover: inget här går att klicka på, eftersom butiken
-   inte är öppen. Antalet bilder i bredd räknas i em med en containerfråga på bandet (em = bandets textstorlek), så att
-   de blir färre med stor text. */
-.merch {
-  margin: var(--avstand) 0 0; padding: clamp(64px, 9vw, 112px) var(--sida-kant);
-  background: var(--sand);
-  display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center;
-}
-.merch .etikett { margin: 0; }
-.merch h2 { margin: 10px 0 10px; font-size: clamp(min(2rem, 9vw), 4vw, 3.25rem); line-height: 1.05; letter-spacing: var(--spar-mellan); }
-.merch-mening { margin: 0; max-width: 30em; color: var(--dampad); }
-.merch-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 712px) { .merch-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .merch { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; } }
-@supports (container-type: inline-size) {
-  .merch { container-type: inline-size; }
-  .merch-lista { grid-template-columns: minmax(0, 1fr); }
-  @container (min-width: 16em) { .merch-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @container (min-width: 40em) { .merch-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  /* Två i bredd: den sista (nionde) står ensam i mitten i stället för till vänster. */
-  @container (min-width: 16em) and (max-width: 39.99em) {
-    .merch-sak:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 14px) / 2); }
-  }
-}
-.merch-sak figure { margin: 0; }
-.merch-sak img { display: block; width: 100%; height: auto; border-radius: var(--r-litet); }
-.merch-sak figcaption {
-  margin-top: 10px; font-size: .9375rem; line-height: 1.3;
-  -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere;
-}
-.merch-namn { font-weight: 700; }
-.merch-tagg { color: var(--dampad); }
-
 /* --- 8. Vanliga frågor: <details> med tunna linjer, utan låda --------------------------------------------------- */
 .fragor-avsnitt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
 .fragor-text .etikett { margin: 0; }
@@ -742,6 +960,62 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
 .vantelista-adress a { font-weight: 700; overflow-wrap: anywhere; }
 .vantelista-skydd { margin: 8px auto 0; max-width: 34em; font-size: .9375rem; color: var(--dampad); }
 
+/* --- Formulären (Simon 3 dec): väntelistan och kontakten. Stora fält och tydliga etiketter, som i appen. -------- */
+.formkort { max-width: 34rem; margin: clamp(28px, 4vw, 40px) auto 0; }
+.formular { display: grid; gap: 18px; text-align: left; }
+.formular[hidden], .vl-klar[hidden], .vl-reserv[hidden], .kf-reserv[hidden], [data-inbjuden-notis][hidden] { display: none; }
+.falt { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.falt > label, .falt > legend { font-weight: 700; font-size: 1rem; color: var(--text); padding: 0; }
+.formular input[type=text], .formular input[type=email], .formular select, .formular textarea, .lank-rad input {
+  width: 100%; min-height: 52px; padding: 12px 16px; font: inherit; font-size: 1.0625rem; color: var(--text);
+  background: var(--kort); border: 1.5px solid var(--kant); border-radius: calc(var(--r-litet) * var(--hornskala));
+}
+.formular textarea { min-height: 150px; resize: vertical; }
+.formular :is(input, select, textarea):focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; border-color: var(--petrol); }
+.val-rad { display: flex; flex-wrap: wrap; gap: 10px; }
+.val-rad > legend { width: 100%; margin-bottom: 8px; }
+.val { position: relative; display: inline-flex; }
+.val input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.val span {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 10px 18px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--kant); background: var(--kort); font-weight: 700; cursor: pointer;
+}
+.val input:checked + span { background: var(--petrol); border-color: var(--petrol); color: var(--petrol-text); }
+.val input:focus-visible + span { outline: 3px solid var(--petrol); outline-offset: 3px; }
+.formular .knapp-stor { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+.formular .knapp-stor:disabled { opacity: .7; cursor: progress; }
+/* Medan formuläret skickas (aria-busy, js/formular.js) snurrar en båge framför "Skickar …" (Simon 4 dec: "Loader in
+   the buttons", efter "20 Loading Animations": Spinner Arc). Knappen är då helt täckande, så att bågen syns. Med
+   "Minska rörelse" står bågen stilla (regeln längst ned i filen), och texten säger ändå att det skickas. */
+.formular .knapp-stor[aria-busy="true"] { opacity: 1; gap: 10px; }
+.formular .knapp-stor[aria-busy="true"]::before {
+  content: ""; flex: none; width: 1.05em; height: 1.05em; border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor;
+  animation: knapp-snurr .7s linear infinite;
+}
+@keyframes knapp-snurr { to { transform: rotate(1turn); } }
+.formstatus { margin: 0; min-height: 1.5em; font-weight: 700; color: var(--petrol); }
+.formstatus.fel { color: #8E2F1F; }
+.formliten { margin: 0; font-size: .9375rem; color: var(--dampad); }
+.formliten.mitt { text-align: center; margin-top: 18px; }
+.formliten a, .formstatus a { font-weight: 700; }
+.inbjuden-notis { margin: 0; padding: 12px 16px; border-radius: calc(var(--r-litet) * var(--hornskala)); background: var(--mint); font-weight: 700; }
+.vl-klar { display: grid; gap: 12px; padding: 28px; border-radius: calc(var(--r-kort) * var(--hornskala)); background: var(--kort); border: 1px solid var(--kant); text-align: left; }
+.vl-klar h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+.vl-klar h3:focus { outline: none; }
+.vl-klar h4 { margin: 10px 0 0; font-size: 1.125rem; }
+.vl-klar p { margin: 0; }
+.vl-plats { font-family: var(--rubrikfont); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--petrol); }
+.lank-rad { display: flex; flex-wrap: wrap; gap: 10px; }
+.lank-rad input { flex: 1 1 14rem; min-width: 0; font-size: .9375rem; }
+.knapp-liten {
+  min-height: 48px; padding: 10px 18px; border-radius: var(--r-pill); border: 1.5px solid var(--petrol);
+  background: transparent; color: var(--petrol); font: inherit; font-weight: 700; cursor: pointer;
+}
+.knapp-liten:hover { background: var(--mint); }
+.knapp-liten[hidden] { display: none; }
+.vl-klar a[data-egen] { overflow-wrap: anywhere; }
+
 /* --- Textsidorna (uppgift L1): integritet, kontakt och 404, en spalt med tunna linjer mellan delarna ---------------- */
 .textsida { max-width: calc(48rem + 2 * var(--sida-kant)); margin-inline: auto; }
 .textsida h1 {
@@ -763,6 +1037,56 @@ html:lang(ja) .textsida h1 { line-height: 1.3; font-size: clamp(min(1.75rem, 9vw
 .kontakt-lista .konto { color: var(--dampad); font-weight: 400; }
 .knappar.vanster { justify-content: flex-start; }
 .fel404 .textsida + .textsida { padding-top: clamp(32px, 5vw, 56px); }
+
+/* --- 11. Om oss (uppgift 3i, Simon 3 dec): kort och personligt, utan låda ------------------------------------------- */
+.om-oss-text { display: grid; gap: 14px; max-width: 42em; min-width: 0; }
+.om-oss-text p { overflow-wrap: anywhere; }
+.om-oss-text p { margin: 0; font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); color: var(--dampad); }
+.om-oss-text .om-oss-forsta {
+  font-family: var(--rubrikfont); font-weight: 600; font-size: clamp(min(1.375rem, 6.4vw), 2.5vw, 2rem); line-height: 1.3;
+  letter-spacing: var(--spar-liten); color: var(--text);
+}
+.om-oss-text a { font-weight: 700; overflow-wrap: anywhere; }
+.vet-alla { margin: 18px 0 0; }
+.vet-alla a { font-weight: 700; color: var(--tegel); }
+
+/* --- Vetenskapssidan (uppgift V1): stora siffror i ljusa kort, en del i taget -------------------------------------- */
+.vs-topp { max-width: calc(var(--bredd) + 2 * var(--kant-ut)); }
+.vs-topp .avsnitt-huvud { margin-bottom: clamp(28px, 4vw, 44px); }
+.vs-viktigt {
+  max-width: 48rem; padding: 24px 28px; border-radius: calc(var(--r-kort) * var(--hornskala));
+  background: var(--petrol); color: var(--petrol-text);
+}
+.vs-viktigt h2 { margin: 0 0 8px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.3; color: var(--petrol-text); }
+.vs-viktigt p { margin: 0; color: var(--petrol-text); }
+.vs-del { width: 100%; padding: clamp(72px, 10vw, 128px) var(--sida-kant) 0; }
+.vs-del .avsnitt-huvud { margin-bottom: clamp(24px, 3vw, 40px); }
+.vs-del .avsnitt-huvud h2 {
+  margin: 0 0 14px; font-size: clamp(min(2rem, 9vw), 4.6vw, 3.75rem); line-height: 1.05; letter-spacing: var(--spar-mellan);
+  -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word;
+}
+html:lang(ja) .vs-del .avsnitt-huvud h2 { line-height: 1.3; font-size: clamp(min(1.75rem, 9vw), 3.6vw, 2.75rem); }
+.vs-kort.kallkort-rad { gap: 16px; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.vs-kort.kallkort-rad .kallkort {
+  padding: 28px 28px 24px; border-radius: calc(var(--r-kort) * var(--hornskala)); background: var(--kort); border: 1px solid var(--kant);
+}
+.vs-kort.kallkort-rad .siffra { color: var(--petrol); font-size: clamp(min(2.75rem, 14vw), 5.4vw, 4.25rem); letter-spacing: -.02em; white-space: normal; }
+:lang(ja) .vs-kort.kallkort-rad .siffra { letter-spacing: 0; }
+.vs-kort.kallkort-rad .kort-text > p:first-child { color: var(--text); font-size: 1.0625rem; }
+.vs-kort.kallkort-rad .kort-om { color: var(--dampad); font-size: .9375rem; }
+.vs-kort.kallkort-rad .kalla { color: var(--dampad); }
+.vs-kort .matt { white-space: nowrap; }
+.vs-app {
+  max-width: 44em; margin: 26px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--tegel);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); color: var(--text);
+}
+.vs-del .las-mer { margin-top: 18px; }
+#vs-appen .bockar { max-width: 44em; }
+.kallista { margin: 0; padding-left: 1.4em; display: grid; gap: 16px; max-width: 54rem; }
+.kallista li { color: var(--dampad); overflow-wrap: anywhere; }
+.kallista-kort { font-weight: 700; color: var(--text); }
+.kallista-tidskrift { font-style: italic; }
+.kallista a { font-weight: 700; white-space: nowrap; }
 
 /* Avsnitten som menyn och knapparna leder till hamnar inte under glasraden (scroll-padding-top på html). */
 
@@ -790,8 +1114,31 @@ html:lang(ja) .textsida h1 { line-height: 1.3; font-size: clamp(min(1.75rem, 9vw
 /* --- Utskrift (granskningen av 3c) ---------------------------------------------------------------------------------
    Det som rorelse.js ännu inte har tonat in (det står med opacity 0 tills det kommer in i bild) syns ändå på papperet,
    och inget är förskjutet. Stegens fasta läge gäller bara skärmen (@media screen), så på papper är stegen tre block. */
+/* Korten och rubrikerna som kommer in i bild (rorelse.js, inIBild, Simon 4 dec: "animationer faktiskt fungerar ...
+   Allt laggar"). Skriptet sätter in-vantar på det som inte har synts än och in-syns när det kommer in i bild, och tar
+   bort klasserna efteråt. CSS-övergångar av opacity och transform körs i kompositorn, så de flyter också när sidan har
+   mycket att göra. 16 px på datorn och 12 px på mobilen, 0,5 s, och 0,07 s mellan korten som kommer in samtidigt
+   (in-d1–in-d5). Med "Minska rörelse" sätter skriptet inga klasser, och reglerna gäller inte heller då. */
+@media (prefers-reduced-motion: no-preference) {
+  .in-vantar { opacity: 0; transform: translate3d(0, 16px, 0); }
+  .in-vantar.in-syns {
+    opacity: 1; transform: none;
+    transition: opacity .5s cubic-bezier(.16, 1, .3, 1), transform .5s cubic-bezier(.16, 1, .3, 1);
+  }
+  .in-vantar.in-syns.in-d1 { transition-delay: .07s; }
+  .in-vantar.in-syns.in-d2 { transition-delay: .14s; }
+  .in-vantar.in-syns.in-d3 { transition-delay: .21s; }
+  .in-vantar.in-syns.in-d4 { transition-delay: .28s; }
+  .in-vantar.in-syns.in-d5 { transition-delay: .35s; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760.98px) {
+  .in-vantar { transform: translate3d(0, 12px, 0); }
+}
+
 @media print {
-  :is(.avsnitt-huvud > *, .appkort, .vag, .pristabell tr, .pris-moms, .pris-not, .merch-text > *, .merch-sak,
+  .in-vantar, .fjader-skarm > .topp-bild { opacity: 1 !important; transform: none !important; }
+  .fjader-skarm > .svav-sak { opacity: 1 !important; animation: none !important; }
+  :is(.avsnitt-huvud > *, .appkort, .vag, .pristabell tr, .pris-moms, .pris-not,
       .fragor-text > *, .fragor-lista, .varderingar, #topp .fjader, #topp .fjader-skarm, .steg, .steg-text,
       .steg-skarm, .skarm, .steg-innehall, .steg-innehall > *, #vetenskap h2, #vetenskap .kort-text) {
     opacity: 1 !important; transform: none !important;

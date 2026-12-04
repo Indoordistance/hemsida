@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
-<loc>https://indoordistance.com/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<loc>https://indoordistance.com/sv/</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -13,9 +13,9 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/"/>
 </url>
 <url>
-<loc>https://indoordistance.com/en/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<loc>https://indoordistance.com/</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -26,8 +26,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/es/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -38,8 +38,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/fr/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -50,8 +50,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/de/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -62,8 +62,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/pt/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -74,8 +74,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/ja/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -86,8 +86,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/it/</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/"/>
@@ -97,9 +97,297 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/"/>
 </url>
 <url>
-<loc>https://indoordistance.com/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<loc>https://indoordistance.com/sv/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/es/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/fr/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/de/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/pt/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/ja/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/it/vetenskap.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/vetenskap.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/vetenskap.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/sv/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/es/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/fr/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/de/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/pt/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/ja/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/it/barn.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/barn.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/barn.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/barn.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/barn.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/barn.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/barn.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/barn.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/barn.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/barn.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/sv/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/es/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/fr/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/de/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/pt/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/ja/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/it/tillganglighet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://indoordistance.com/pt/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="ja" href="https://indoordistance.com/ja/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://indoordistance.com/it/tillganglighet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/tillganglighet.html"/>
+</url>
+<url>
+<loc>https://indoordistance.com/sv/integritet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -109,9 +397,9 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/integritet.html"/>
 </url>
 <url>
-<loc>https://indoordistance.com/en/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<loc>https://indoordistance.com/integritet.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -122,8 +410,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/es/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -134,8 +422,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/fr/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -146,8 +434,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/de/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -158,8 +446,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/pt/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -170,8 +458,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/ja/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -182,8 +470,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/it/integritet.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/integritet.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/integritet.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/integritet.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/integritet.html"/>
@@ -193,9 +481,9 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/integritet.html"/>
 </url>
 <url>
-<loc>https://indoordistance.com/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<loc>https://indoordistance.com/sv/kontakt.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -205,9 +493,9 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://indoordistance.com/kontakt.html"/>
 </url>
 <url>
-<loc>https://indoordistance.com/en/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<loc>https://indoordistance.com/kontakt.html</loc>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -218,8 +506,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/es/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -230,8 +518,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/fr/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -242,8 +530,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/de/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -254,8 +542,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/pt/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -266,8 +554,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/ja/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>
@@ -278,8 +566,8 @@
 </url>
 <url>
 <loc>https://indoordistance.com/it/kontakt.html</loc>
-<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/kontakt.html"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/en/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/kontakt.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://indoordistance.com/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://indoordistance.com/es/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/kontakt.html"/>
 <xhtml:link rel="alternate" hreflang="de" href="https://indoordistance.com/de/kontakt.html"/>

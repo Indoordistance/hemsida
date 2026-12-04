@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://eousynkptffcvxgcapvp.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Indoor Distance – träning och skadeskydd för friidrott</title>
-<meta name="description" content="En app för friidrott med träningslogg, kamera, AI-coach och skadeskydd som bygger på forskning. För klubbar, vuxna idrottare, unga och föräldrar.">
+<title>Indoor Distance – training and injury prevention for track and field</title>
+<meta name="description" content="A track and field app with a training log, camera, AI coach and injury prevention based on research. For clubs, adult athletes, young athletes and parents.">
 <meta name="theme-color" content="#F6F3EC">
 <link rel="canonical" href="https://indoordistance.com/">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="alternate" hreflang="sv" href="https://indoordistance.com/">
-<link rel="alternate" hreflang="en" href="https://indoordistance.com/en/">
+<link rel="alternate" hreflang="sv" href="https://indoordistance.com/sv/">
+<link rel="alternate" hreflang="en" href="https://indoordistance.com/">
 <link rel="alternate" hreflang="es" href="https://indoordistance.com/es/">
 <link rel="alternate" hreflang="fr" href="https://indoordistance.com/fr/">
 <link rel="alternate" hreflang="de" href="https://indoordistance.com/de/">
@@ -24,28 +24,159 @@
 <link rel="preload" href="stil/typsnitt/InterTight-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="stil/typsnitt/AtkinsonHyperlegible_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="stil/sida.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Indoor Distance">
+<meta property="og:title" content="Indoor Distance – training and injury prevention for track and field">
+<meta property="og:description" content="A track and field app with a training log, camera, AI coach and injury prevention based on research. For clubs, adult athletes, young athletes and parents.">
+<meta property="og:url" content="https://indoordistance.com/">
+<meta property="og:image" content="https://indoordistance.com/delning/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sketches of the app on three phones: the quick log with five questions on the left, the home screen with the week’s load, the next session and the week’s tip in the middle, and the welcome screen on the right, in Swedish.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://indoordistance.com/#organisation",
+   "name": "Indoor Distance",
+   "url": "https://indoordistance.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://indoordistance.com/delning/logga.png",
+    "width": 1080,
+    "height": 1080
+   },
+   "email": "info@indoordistance.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Simon Eriksson Schärlund"
+   },
+   "sameAs": [
+    "https://www.instagram.com/indoordistance.se/",
+    "https://www.tiktok.com/@indoordistance.se"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Indoor Distance",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "iOS, Android, Web",
+   "url": "https://indoordistance.com/",
+   "inLanguage": "en",
+   "description": "A track and field app with a training log, camera, AI coach and injury prevention based on research. For clubs, adult athletes, young athletes and parents.",
+   "publisher": {
+    "@id": "https://indoordistance.com/#organisation"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Personal Basic",
+     "price": "449",
+     "priceCurrency": "SEK"
+    },
+    {
+     "@type": "Offer",
+     "name": "Personal Pro",
+     "price": "899",
+     "priceCurrency": "SEK"
+    },
+    {
+     "@type": "Offer",
+     "name": "Club Basic",
+     "price": "2999",
+     "priceCurrency": "SEK"
+    },
+    {
+     "@type": "Offer",
+     "name": "Club Pro",
+     "price": "5999",
+     "priceCurrency": "SEK"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "When is the app coming?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The app will be released when everything is ready and a real club has tested it for four weeks. That is why we do not promise a date. If you want to know when it comes, join the waitlist."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can the AI coach do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It answers questions about training, recovery and health in sport. It only uses sources from our checked library and never makes up sources. It never gives diagnoses. If something hurts, it asks you to talk to your coach, an adult or a physiotherapist. It is always clear that an AI is answering, and the app asks for permission before anything is sent to it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are Smart and Fast?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are two ways for the AI coach to answer. Smart is best at hard questions and training plans but answers a little more slowly. Fast answers fastest and suits short questions. With Pro you choose in the coach. Both are Claude, an AI from Anthropic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to the videos I record?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your videos stay on your phone. The analysis runs on the phone, and only the numbers are saved, for example a time or an angle. Videos are never uploaded to us."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the app work for my event and my phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The app is for all track and field events: sprints, hurdles, distance, jumps and throws. A normal phone with a camera is enough. The iPhone app comes first, then Android and a web version. Coaches can also use the app on iPad."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages are there?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This page is available in eight languages: Swedish, English, Spanish, French, German, Portuguese, Japanese and Italian. The app gets the same languages, and the AI coach answers in the language you have chosen. The translations are made with AI and will be checked by native speakers before the app is released."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
-<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<a class="hoppa" href="#innehall">Skip to content</a>
 <header class="sidhuvud">
 <div class="glas">
 <a class="marke" href="index.html">Indoor Distance</a>
-<nav class="meny" aria-label="Huvudmeny">
+<nav class="meny" aria-label="Main menu">
 <ul>
-<li><a href="#sa-funkar-det">Appen</a></li>
-<li><a href="#vetenskap">Vetenskap</a></li>
-<li><a href="#klubbar">För klubbar</a></li>
-<li><a href="#priser">Priser</a></li>
-<li><a href="#fragor">Frågor</a></li>
+<li><a href="#sa-funkar-det">The app</a></li>
+<li><a href="vetenskap.html">Science</a></li>
+<li><a href="#klubbar">For clubs</a></li>
+<li><a href="#priser">Pricing</a></li>
+<li><a href="#fragor">Questions</a></li>
 </ul>
 </nav>
 <div class="sidhuvud-hoger">
-<a class="knapp vantelista-knapp" href="#vantelista">Väntelistan</a>
+<a class="knapp vantelista-knapp" href="#vantelista">Waitlist</a>
 <details class="sprakval">
-<summary><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span class="dold">Språk: </span><span class="sprak-namn">Svenska</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span class="dold">Language: </span><span class="sprak-namn">English</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
 <ul class="sprakval-lista">
-<li><a href="index.html" lang="sv" hreflang="sv" aria-current="page">Svenska</a></li>
-<li><a href="en/index.html" lang="en" hreflang="en">English</a></li>
+<li><a href="sv/index.html" lang="sv" hreflang="sv">Svenska</a></li>
+<li><a href="index.html" lang="en" hreflang="en" aria-current="page">English</a></li>
 <li><a href="es/index.html" lang="es" hreflang="es">Español</a></li>
 <li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li>
 <li><a href="de/index.html" lang="de" hreflang="de">Deutsch</a></li>
@@ -56,15 +187,15 @@
 </details>
 </div>
 <details class="meny-fall">
-<summary><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg><span class="dold">Meny</span></summary>
-<nav class="meny-mobil" aria-label="Huvudmeny">
+<summary><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg><span class="dold">Menu</span></summary>
+<nav class="meny-mobil" aria-label="Main menu">
 <ul>
-<li><a href="#sa-funkar-det">Appen</a></li>
-<li><a href="#vetenskap">Vetenskap</a></li>
-<li><a href="#klubbar">För klubbar</a></li>
-<li><a href="#priser">Priser</a></li>
-<li><a href="#fragor">Frågor</a></li>
-<li class="bara-smal"><a class="knapp" href="#vantelista">Väntelistan</a></li>
+<li><a href="#sa-funkar-det">The app</a></li>
+<li><a href="vetenskap.html">Science</a></li>
+<li><a href="#klubbar">For clubs</a></li>
+<li><a href="#priser">Pricing</a></li>
+<li><a href="#fragor">Questions</a></li>
+<li class="bara-smal"><a class="knapp" href="#vantelista">Waitlist</a></li>
 </ul>
 </nav>
 </details>
@@ -74,214 +205,288 @@
 <section id="topp" class="topp-avsnitt" aria-labelledby="topp-rubrik">
 <div class="topp-bana"><svg class="bana" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="ringar"><circle cx="720" cy="1416" r="780" fill="#E3B898"/><circle cx="720" cy="1416" r="524" fill="#A9C2B3"/><g fill="none" stroke="#FBF9F4" stroke-opacity=".9" stroke-width="3.5"><circle cx="720" cy="1416" r="540"/><circle cx="720" cy="1416" r="568"/><circle cx="720" cy="1416" r="596"/><circle cx="720" cy="1416" r="624"/><circle cx="720" cy="1416" r="652"/><circle cx="720" cy="1416" r="680"/><circle cx="720" cy="1416" r="708"/><circle cx="720" cy="1416" r="736"/><circle cx="720" cy="1416" r="764"/></g></g></svg></div>
 <div class="topp-text">
-<p class="etikett">Friidrottsappen</p>
-<h1 id="topp-rubrik"><span class="rad">Träna smartare.</span> <span class="rad">Hela klubben i en app.</span></h1>
-<p class="ingress"><span class="nyckel">Logga passet</span>, <span class="nyckel">få råd</span> som bygger på forskning och <span class="nyckel">håll ihop gruppen</span>. För idrottare, tränare och föräldrar.</p>
-<p class="knappar"><a class="knapp-stor" href="#vantelista">Ställ dig på väntelistan</a> <a class="textlank" href="#sa-funkar-det">Se hur den funkar<svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></p>
+<p class="etikett">The track and field app</p>
+<h1 id="topp-rubrik"><span class="rad">Train smarter.</span> <span class="rad">The whole club in one app.</span></h1>
+<p class="ingress"><span class="nyckel">Log your session</span>, <span class="nyckel">get advice</span> based on research and <span class="nyckel">keep the group together</span>. For athletes, coaches and parents.</p>
+<p class="knappar"><a class="knapp-stor" href="#vantelista">Join the waitlist</a> <a class="textlank" href="#sa-funkar-det">See how it works<svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></p>
 </div>
 <figure class="solfjader">
-<div class="fjader"><div class="fjader-skarm"><img class="topp-bild" src="bilder/topp-telefoner-1350.webp" srcset="bilder/topp-telefoner-700.webp 700w, bilder/topp-telefoner-1350.webp 1350w" sizes="(min-width: 1100px) 1040px, (min-width: 600px) 94vw, 140vw" width="1350" height="1021" alt="Skisser av appen på tre telefoner: snabbloggen med fem frågor till vänster, hemskärmen med veckans belastning, nästa pass och veckans råd i mitten och välkomstskärmen till höger." decoding="async" fetchpriority="high"></div></div>
-<figcaption class="status">Skiss – appen är under utveckling</figcaption>
+<div class="fjader"><div class="fjader-skarm"><img class="topp-bild lager-vanster" aria-hidden="true" src="bilder/topp-lager-vanster-1350.webp" srcset="bilder/topp-lager-vanster-700.webp 700w, bilder/topp-lager-vanster-1350.webp 1350w" sizes="(min-width: 1100px) 1040px, (min-width: 600px) 94vw, 140vw" width="1350" height="1021" alt="" decoding="async" fetchpriority="high"><img class="topp-bild lager-hoger" aria-hidden="true" src="bilder/topp-lager-hoger-1350.webp" srcset="bilder/topp-lager-hoger-700.webp 700w, bilder/topp-lager-hoger-1350.webp 1350w" sizes="(min-width: 1100px) 1040px, (min-width: 600px) 94vw, 140vw" width="1350" height="1021" alt="" decoding="async" fetchpriority="high"><img class="topp-bild lager-mitten" src="bilder/topp-lager-mitten-1350.webp" srcset="bilder/topp-lager-mitten-700.webp 700w, bilder/topp-lager-mitten-1350.webp 1350w" sizes="(min-width: 1100px) 1040px, (min-width: 600px) 94vw, 140vw" width="1350" height="1021" alt="Sketches of the app on three phones: the quick log with five questions on the left, the home screen with the week’s load, the next session and the week’s tip in the middle, and the welcome screen on the right, in Swedish." decoding="async" fetchpriority="high"><img class="svav-sak svav-stoppur" aria-hidden="true" src="bilder/stoppur-800.webp" srcset="bilder/stoppur-400.webp 400w, bilder/stoppur-800.webp 800w" sizes="(min-width: 600px) 136px, 19vw" width="800" height="1031" alt="" decoding="async" loading="lazy"><img class="svav-sak svav-pratbubbla" aria-hidden="true" src="bilder/pratbubbla-800.webp" srcset="bilder/pratbubbla-400.webp 400w, bilder/pratbubbla-800.webp 800w" sizes="(min-width: 600px) 136px, 19vw" width="800" height="577" alt="" decoding="async" loading="lazy"><img class="svav-sak svav-kamera" aria-hidden="true" src="bilder/kamera-stativ-800.webp" srcset="bilder/kamera-stativ-400.webp 400w, bilder/kamera-stativ-800.webp 800w" sizes="(min-width: 600px) 136px, 19vw" width="800" height="777" alt="" decoding="async" loading="lazy"><img class="svav-sak svav-visselpipa" aria-hidden="true" src="bilder/visselpipa-block-767.webp" srcset="bilder/visselpipa-block-400.webp 400w, bilder/visselpipa-block-767.webp 767w" sizes="(min-width: 600px) 136px, 19vw" width="767" height="722" alt="" decoding="async" loading="lazy"></div></div>
+<figcaption class="status">Sketch – the app is under development</figcaption>
 </figure>
 </section>
 <section id="vetenskap" class="mork" aria-labelledby="vetenskap-rubrik">
 <div class="mork-inre">
-<h2 id="vetenskap-rubrik">Vetenskap. Inte gissningar.</h2>
+<h2 id="vetenskap-rubrik">Science. Not guesses.</h2>
 <div class="kallkort stort" data-kalla="jacobsson2023">
-<p class="siffra"><span class="dold">38 %</span><span class="siffra-tal" aria-hidden="true">38 %</span></p>
+<p class="siffra"><span class="dold">38%</span><span class="siffra-tal" aria-hidden="true">38%</span></p>
 <div class="kort-text">
-<p>färre skador när föräldrar och tränare fick en digital hälsoplattform.</p>
-<p class="kort-om">Studien gjordes med 12–⁠15-åringar i 21 svenska friidrottsklubbar. Den gäller en hälsoplattform, inte vår app.</p>
-<p class="kalla"><span class="kalla-namn">Källa:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/36564148/" rel="noopener">Jacobsson et al. 2023</a> · <span class="matt">HR 0,62</span></p>
+<p>fewer injuries when parents and coaches were given a digital health platform.</p>
+<p class="kort-om">The study included 12–⁠15-year-olds in 21 Swedish athletics clubs. It is about a health platform, not our app.</p>
+<p class="kalla"><span class="kalla-namn">Source:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/36564148/" rel="noopener">Jacobsson et al. 2023</a> · <span class="matt">HR 0.62</span></p>
 </div>
 </div>
 <details class="las-mer">
-<summary><span>Läs mer om studierna</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<summary><span>Read more about the studies</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="las-mer-text">
-<p>Effekten var störst i stora klubbar. Skadeskyddet bygger också på studierna nedan. De gäller inte vår app, utan det som appen bygger på.</p>
+<p>The effect was largest in big clubs. The injury prevention also builds on the studies below. They are not about our app, but about what the app builds on.</p>
 <div class="kallkort-rad">
 <div class="kallkort" data-kalla="vonrosen2017">
-<p class="siffra">61 %</p>
+<p class="siffra">61%</p>
 <div class="kort-text">
-<p>lägre risk för en ny skada hos unga elitidrottare som sov mer än 8 timmar på vardagar.</p>
-<p class="kalla"><span class="kalla-namn">Källa:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/27539373/" rel="noopener">von Rosen et al. 2017</a> · <span class="matt">OR 0,39</span></p>
+<p>lower odds of a new injury in young elite athletes who slept more than 8 hours on weekdays.</p>
+<p class="kalla"><span class="kalla-namn">Source:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/27539373/" rel="noopener">von Rosen et al. 2017</a> · <span class="matt">OR 0.39</span></p>
 </div>
 </div>
 <div class="kallkort" data-kalla="lauersen2014">
 <p class="siffra">1/3</p>
 <div class="kort-text">
-<p>av skaderisken var kvar med styrketräning. Stretching hjälpte inte.</p>
-<p class="kort-om">25 studier med 26 610 deltagare.</p>
-<p class="kalla"><span class="kalla-namn">Källa:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/24100287/" rel="noopener">Lauersen et al. 2014</a> · <span class="matt">RR 0,315</span></p>
+<p>of the injury risk remained with strength training. Stretching did not help.</p>
+<p class="kort-om">25 studies with 26,610 participants.</p>
+<p class="kalla"><span class="kalla-namn">Source:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/24100287/" rel="noopener">Lauersen et al. 2014</a> · <span class="matt">RR 0.315</span></p>
 </div>
 </div>
 <div class="kallkort" data-kalla="rossler2018">
-<p class="siffra">48 %</p>
+<p class="siffra">48%</p>
 <div class="kort-text">
-<p>färre skador hos barn i åldern 7–⁠12 år med uppvärmningen FIFA 11+ Kids.</p>
-<p class="kort-om">Studien gjordes med 3 895 barn.</p>
-<p class="kalla"><span class="kalla-namn">Källa:</span> <a href="https://doi.org/10.1007/s40279-017-0834-8" rel="noopener">Rössler et al. 2018</a></p>
+<p>fewer injuries in children aged 7–⁠12 with the FIFA 11+ Kids warm-up.</p>
+<p class="kort-om">The study included 3,895 children.</p>
+<p class="kalla"><span class="kalla-namn">Source:</span> <a href="https://doi.org/10.1007/s40279-017-0834-8" rel="noopener">Rössler et al. 2018</a></p>
 </div>
 </div>
 </div>
-<p class="avslut">Varje siffra här har en länk till studien.</p>
+<p class="avslut">Every number here links to the study.</p>
+<h3>How we check the sources</h3>
+<p>The title, journal and numbers of every source have been checked against the Europe PMC database.</p>
+<p>The AI coach may only cite sources from our library. The server removes all others before the answer is shown, because a missing source is better than a made-up one.</p>
+<p class="vet-alla"><a href="vetenskap.html">All studies and sources</a></p>
 </div>
 </details>
 </div>
 </section>
 <section id="sa-funkar-det" class="avsnitt steg-avsnitt" aria-labelledby="steg-rubrik">
 <div class="avsnitt-huvud mitt">
-<p class="etikett">Så funkar det</p>
-<h2 id="steg-rubrik">Logga, förstå och bli bättre – tillsammans.</h2>
+<p class="etikett">How it works</p>
+<h2 id="steg-rubrik">Log, understand and improve – together.</h2>
 </div>
 <div class="steg-lista">
 <article class="steg" data-steg="logga" aria-labelledby="steg-logga-rubrik">
 <div class="steg-text">
-<p class="steg-nr"><span class="steg-siffra">1</span> Logga</p>
+<p class="steg-nr"><span class="steg-siffra">1</span> Log</p>
 <div class="steg-innehall">
-<h3 id="steg-logga-rubrik">Fem frågor efter passet</h3>
-<p>Vad du tränade, hur länge, hur det kändes, hur du sov och om något gör ont – ett tryck per svar.</p>
+<h3 id="steg-logga-rubrik">Five questions after training</h3>
+<p>What you trained, for how long, how it felt, how you slept and whether anything hurts – one tap per answer.</p>
 </div>
 </div>
 <figure class="steg-skarm">
-<div class="skarm"><img class="foremal" src="bilder/stoppur-800.webp" srcset="bilder/stoppur-400.webp 400w, bilder/stoppur-800.webp 800w" sizes="(min-width: 900px) 400px, (min-width: 395px) 300px, 76vw" width="800" height="1031" alt="Ett stoppur i petrol med en röd visare." decoding="async" loading="lazy"></div>
+<div class="skarm"><img class="foremal" src="bilder/stoppur-800.webp" srcset="bilder/stoppur-400.webp 400w, bilder/stoppur-800.webp 800w" sizes="(min-width: 900px) 400px, (min-width: 395px) 300px, 76vw" width="800" height="1031" alt="A petrol-blue stopwatch with a red hand." decoding="async" loading="lazy"></div>
 </figure>
 </article>
 <article class="steg" data-steg="forsta" aria-labelledby="steg-forsta-rubrik">
 <div class="steg-text">
-<p class="steg-nr"><span class="steg-siffra">2</span> Förstå</p>
+<p class="steg-nr"><span class="steg-siffra">2</span> Understand</p>
 <div class="steg-innehall">
-<h3 id="steg-forsta-rubrik">Säger till i tid</h3>
-<p>Appen följer belastningen och sömnen vecka för vecka, och tränaren ser varningarna först.</p>
+<h3 id="steg-forsta-rubrik">Speaks up in time</h3>
+<p>The app follows your training load and sleep week by week, and the coach sees the warnings first.</p>
 </div>
 <details class="las-mer">
-<summary><span>Läs mer om hur det räknar</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<summary><span>Read more about how it works</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="las-mer-text">
-<p>Varningarna räknas med regler i koden, inte av AI:n, och varje regel har en källa. Saknas en siffra i forskningen visar appen en trend i stället för en gräns.</p>
+<p>The warnings are calculated by rules in the code, not by the AI, and every rule has a source. Where research has no number, the app shows a trend instead of a limit.</p>
+<h4>How the load is calculated</h4>
+<p>After the session you log how many minutes you trained and how hard it felt. The minutes times how hard it felt gives the session’s load, shown as bars week by week. Sleep is logged too, so the app can see when both change at the same time.</p>
+<h4>The rules and their sources</h4>
+<ul class="bockar" role="list">
+<li>Young athletes aged 12–⁠15 who train 6 hours or more in 2 weeks are advised to keep an eye on it (<a href="https://pubmed.ncbi.nlm.nih.gov/34654650/" rel="noopener">Ek, Kowalski &amp; Jacobsson 2022</a>).</li>
+<li>More training and less sleep at the same time gives the advice to take it easy (<a href="https://pubmed.ncbi.nlm.nih.gov/28207969/" rel="noopener">von Rosen et al. 2017</a>).</li>
+<li>Height is logged once a month, and anyone growing fast is advised not to increase training just then.</li>
+<li>Jumps and throws are counted week by week, so you can see if the number rises quickly.</li>
+</ul>
+<h4>Who sees what</h4>
+<p>The coach sees the warning and its cause. The athlete gets calm advice instead of scary words.</p>
+<h4>Exercises that protect</h4>
+<p>There is a guided 15-minute injury prevention routine with a timer and check marks, adapted to your age. The app cheers you on and reminds you, because a programme athletes did entirely on their own did not lead to fewer injuries in a large study (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8583284/" rel="noopener">Edouard et al. 2021</a>).</p>
+<p>After an injury there is a careful step-by-step programme back to training, and the app asks you to talk to a physiotherapist first.</p>
+<h4>What the app does not do</h4>
+<p>The app never gives diagnoses and does not replace a doctor or physiotherapist.</p>
 </div>
 </details>
 </div>
 <figure class="steg-skarm">
-<div class="skarm"><img class="foremal" src="bilder/visselpipa-block-767.webp" srcset="bilder/visselpipa-block-400.webp 400w, bilder/visselpipa-block-767.webp 767w" sizes="(min-width: 900px) 400px, (min-width: 395px) 300px, 76vw" width="767" height="722" alt="En tränares skrivplatta med en checklista och en visselpipa." decoding="async" loading="lazy"></div>
+<div class="skarm"><img class="foremal" src="bilder/visselpipa-block-767.webp" srcset="bilder/visselpipa-block-400.webp 400w, bilder/visselpipa-block-767.webp 767w" sizes="(min-width: 900px) 400px, (min-width: 395px) 300px, 76vw" width="767" height="722" alt="A coach’s clipboard with a checklist and a whistle." decoding="async" loading="lazy"></div>
 </figure>
 </article>
 <article class="steg" data-steg="battre" aria-labelledby="steg-battre-rubrik">
 <div class="steg-text">
-<p class="steg-nr"><span class="steg-siffra">3</span> Bli bättre</p>
+<p class="steg-nr"><span class="steg-siffra">3</span> Improve</p>
 <div class="steg-innehall">
-<h3 id="steg-battre-rubrik">Råd inför nästa pass</h3>
-<p>Du får ett tydligt råd, till exempel ”Lagom”, och AI-coachen förklarar varför och hjälper dig med nästa pass.</p>
+<h3 id="steg-battre-rubrik">Advice for the next session</h3>
+<p>You get clear advice, for example “Just right”, and the AI coach explains why and helps you with the next session.</p>
 </div>
 </div>
 <figure class="steg-skarm">
-<div class="skarm"><img class="foremal" src="bilder/pratbubbla-800.webp" srcset="bilder/pratbubbla-400.webp 400w, bilder/pratbubbla-800.webp 800w" sizes="(min-width: 900px) 400px, (min-width: 395px) 300px, 76vw" width="800" height="577" alt="Två pratbubblor i glas, den främre med tre prickar som när någon skriver." decoding="async" loading="lazy"></div>
+<div class="skarm"><img class="foremal" src="bilder/pratbubbla-800.webp" srcset="bilder/pratbubbla-400.webp 400w, bilder/pratbubbla-800.webp 800w" sizes="(min-width: 900px) 400px, (min-width: 395px) 300px, 76vw" width="800" height="577" alt="Two glass speech bubbles, the front one with three dots, as when someone is typing." decoding="async" loading="lazy"></div>
 </figure>
 </article>
 </div>
 </section>
 <section id="appen" class="avsnitt kort-avsnitt" aria-labelledby="appen-rubrik">
 <div class="avsnitt-huvud mitt">
-<p class="etikett">Funktionerna</p>
-<h2 id="appen-rubrik">Allt i en app.</h2>
-<p class="ingress">I dag använder många idrottare en app för loggen, en för filmen och en för klubben. <span class="nyckel">Här finns allt i en.</span></p>
+<p class="etikett">Features</p>
+<h2 id="appen-rubrik">All in one app.</h2>
+<p class="ingress">Today, many athletes use one app for their log, another for video and a third for the club. <span class="nyckel">Here, everything is in one.</span></p>
 </div>
 <div class="kortrad" id="kortrad" data-kortrad role="region" aria-labelledby="appen-rubrik" tabindex="0">
 <article class="appkort appkort-logg" data-kort="logg" aria-labelledby="kort-logg-rubrik">
 <div class="appkort-text">
-<p class="etikett">Snabbloggen</p>
-<h3 id="kort-logg-rubrik">Klar på 30 sekunder.</h3>
+<p class="etikett">Quick log</p>
+<h3 id="kort-logg-rubrik">Done in 30 seconds.</h3>
 </div>
-<div class="appkort-bild"><img class="foremal" src="bilder/stoppur-800.webp" srcset="bilder/stoppur-400.webp 400w, bilder/stoppur-800.webp 800w" sizes="(min-width: 518px) 233px, 45vw" width="800" height="1031" alt="Ett stoppur i petrol med en röd visare." decoding="async" loading="lazy"></div>
+<div class="appkort-bild"><img class="foremal" src="bilder/stoppur-800.webp" srcset="bilder/stoppur-400.webp 400w, bilder/stoppur-800.webp 800w" sizes="(min-width: 518px) 233px, 45vw" width="800" height="1031" alt="A petrol-blue stopwatch with a red hand." decoding="async" loading="lazy"></div>
 </article>
 <article class="appkort appkort-kamera" data-kort="kamera" aria-labelledby="kort-kamera-rubrik">
 <div class="appkort-text">
-<p class="etikett">Kameran</p>
-<h3 id="kort-kamera-rubrik">Mät tid, fart och vinklar</h3>
-<p>Filma i telefonen och se hur säker varje mätning är.</p>
+<p class="etikett">Camera</p>
+<h3 id="kort-kamera-rubrik">Measure time, speed and angles</h3>
+<p>Film on your phone and see how reliable each measurement is.</p>
 </div>
-<div class="appkort-bild"><img class="foremal" src="bilder/kamera-stativ-800.webp" srcset="bilder/kamera-stativ-400.webp 400w, bilder/kamera-stativ-800.webp 800w" sizes="(min-width: 518px) 322px, 62.2vw" width="800" height="746" alt="En mobil på ett stativ vid en löparbana, redo att filma." decoding="async" loading="lazy"></div>
+<div class="appkort-bild"><img class="foremal" src="bilder/kamera-stativ-800.webp" srcset="bilder/kamera-stativ-400.webp 400w, bilder/kamera-stativ-800.webp 800w" sizes="(min-width: 518px) 309px, 59.7vw" width="800" height="777" alt="A phone on a tripod next to a running track, ready to film." decoding="async" loading="lazy"></div>
 </article>
 <article class="appkort appkort-klubb" data-kort="klubb" aria-labelledby="kort-klubb-rubrik">
 <div class="appkort-text">
-<p class="etikett">Klubben</p>
-<h3 id="kort-klubb-rubrik">Pass, grupper och närvaro</h3>
-<p>Tränaren lägger upp pass och grupper och tar närvaro.</p>
+<p class="etikett">The club</p>
+<h3 id="kort-klubb-rubrik">Sessions, groups and attendance</h3>
+<p>Coaches plan sessions and groups and take attendance.</p>
 </div>
-<div class="appkort-bild"><img class="foremal" src="bilder/visselpipa-block-767.webp" srcset="bilder/visselpipa-block-400.webp 400w, bilder/visselpipa-block-767.webp 767w" sizes="(min-width: 518px) 319px, 61.6vw" width="767" height="722" alt="En tränares skrivplatta med en checklista och en visselpipa." decoding="async" loading="lazy"></div>
+<div class="appkort-bild"><img class="foremal" src="bilder/visselpipa-block-767.webp" srcset="bilder/visselpipa-block-400.webp 400w, bilder/visselpipa-block-767.webp 767w" sizes="(min-width: 518px) 319px, 61.6vw" width="767" height="722" alt="A coach’s clipboard with a checklist and a whistle." decoding="async" loading="lazy"></div>
 </article>
 <article class="appkort appkort-ai" data-kort="ai" aria-labelledby="kort-ai-rubrik">
 <div class="appkort-text">
-<p class="etikett">AI-coachen</p>
-<h3 id="kort-ai-rubrik">En coach som känner dig</h3>
-<p>Den kan din gren och dina pass och svarar bara om idrott.</p>
+<p class="etikett">AI coach</p>
+<h3 id="kort-ai-rubrik">A coach that knows you</h3>
+<p>It knows your event and your sessions and only answers questions about sport.</p>
 </div>
-<div class="appkort-bild"><img class="foremal" src="bilder/pratbubbla-800.webp" srcset="bilder/pratbubbla-400.webp 400w, bilder/pratbubbla-800.webp 800w" sizes="(min-width: 518px) 416px, 80.4vw" width="800" height="577" alt="Två pratbubblor i glas, den främre med tre prickar som när någon skriver." decoding="async" loading="lazy"></div>
+<div class="appkort-bild"><img class="foremal" src="bilder/pratbubbla-800.webp" srcset="bilder/pratbubbla-400.webp 400w, bilder/pratbubbla-800.webp 800w" sizes="(min-width: 518px) 416px, 80.4vw" width="800" height="577" alt="Two glass speech bubbles, the front one with three dots, as when someone is typing." decoding="async" loading="lazy"></div>
 </article>
 </div>
 <div class="hojd-styr" data-lage="stopp" hidden>
-<div class="prickar" role="group" aria-label="Välj kort">
-<button type="button" class="prick" aria-controls="kortrad" aria-label="Kort 1 av 4" aria-current="true"></button>
-<button type="button" class="prick" aria-controls="kortrad" aria-label="Kort 2 av 4"></button>
-<button type="button" class="prick" aria-controls="kortrad" aria-label="Kort 3 av 4"></button>
-<button type="button" class="prick" aria-controls="kortrad" aria-label="Kort 4 av 4"></button>
+<div class="prickar" role="group" aria-label="Choose a card">
+<button type="button" class="prick" aria-controls="kortrad" aria-label="Card 1 of 4" aria-current="true"></button>
+<button type="button" class="prick" aria-controls="kortrad" aria-label="Card 2 of 4"></button>
+<button type="button" class="prick" aria-controls="kortrad" aria-label="Card 3 of 4"></button>
+<button type="button" class="prick" aria-controls="kortrad" aria-label="Card 4 of 4"></button>
 </div>
-<button type="button" class="spela" aria-controls="kortrad" aria-label="Spela" data-pausa="Pausa" data-spela="Spela"><svg class="ikon-paus" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="ikon-spela" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10.1-6.4a1 1 0 0 0 0-1.7L10.03 4.75A1 1 0 0 0 8.5 5.6z"/></svg></button>
+<button type="button" class="spela" aria-controls="kortrad" aria-label="Play" data-pausa="Pause" data-spela="Play"><svg class="ikon-paus" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="ikon-spela" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10.1-6.4a1 1 0 0 0 0-1.7L10.03 4.75A1 1 0 0 0 8.5 5.6z"/></svg></button>
 </div>
 </section>
 <section class="avsnitt vagar-avsnitt" aria-labelledby="vagar-rubrik">
 <div class="avsnitt-huvud">
-<p class="etikett">Tre vägar in</p>
-<h2 id="vagar-rubrik">Lika mycket för klubbar, vuxna och unga</h2>
+<p class="etikett">Three ways in</p>
+<h2 id="vagar-rubrik">Just as much for clubs, adults and young people</h2>
 </div>
 <div class="vagar">
 <section id="klubbar" class="vag" aria-labelledby="klubbar-rubrik">
-<p class="etikett">För klubbar</p>
-<h3 id="klubbar-rubrik">Så kommer klubben igång</h3>
+<p class="etikett">For clubs</p>
+<h3 id="klubbar-rubrik">How your club gets started</h3>
 <ul class="bockar" role="list">
-<li>Klubben köper appen åt alla och betalar mot faktura.</li>
-<li>Idrottarna går med i klubben med en klubbkod.</li>
-<li>Tränarvyn visar hur gruppen mår och vem som behöver vila.</li>
+<li>The club buys the app for everyone and pays by invoice.</li>
+<li>Athletes join the club with a club code.</li>
+<li>The coach view shows how the group is doing and who needs rest.</li>
 </ul>
-<p class="vag-fot">Testa gratis före släppet och var med och forma appen. <a href="mailto:info@indoordistance.com?subject=Klubbtest">Skriv till info@indoordistance.com</a></p>
+<p class="vag-fot">Test it for free before the release and help shape the app. <a href="mailto:info@indoordistance.com?subject=Club%20test">Write to info@indoordistance.com</a></p>
 <details class="las-mer">
-<summary><span>Läs mer om klubbar</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<summary><span>Read more about clubs</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="las-mer-text">
-<p>Vi lägger upp klubben, och tränaren får klubbkoden och godkänner varje idrottare som går med. Tränaren ser hur en idrottare mår och sover bara om idrottaren själv har valt att dela det, och för barn under 13 år krävs också förälderns ja.</p>
+<h4>Step by step</h4>
+<ul class="bockar" role="list">
+<li>Once you have ordered, we set up the club and the coach gets the club’s code.</li>
+<li>Athletes enter the code or scan a QR code, and the coach approves each one.</li>
+<li>Everyone accepts the club’s code of conduct when they join. For children under 13, a parent reads it with them.</li>
+</ul>
+<h4>The coach view</h4>
+<p>The coach sees their groups and sets up the sessions. In the morning the app shows, for example, how many should take it easy today, among those who share with the coach.</p>
+<p>The coach sends messages to the group. Athletes can reply to the coach but cannot message each other privately.</p>
+<p>The club leaderboard only shows those who have chosen to take part.</p>
+<h4>Health data</h4>
+<p>How an athlete feels, sleeps and whether something hurts are health data. The coach only sees them if the athlete has chosen to share them, and for children under 13 a parent’s yes is also needed. Sharing can be turned off at any time.</p>
+<h4>More for the club</h4>
+<ul class="bockar" role="list">
+<li>The session is sent before training, and athletes tick it off.</li>
+<li>Attendance with one tap, instead of polls in the group chat.</li>
+<li>A competition-day mode with times, a warm-up timer and quick entry of results.</li>
+<li>Season plans for the group, with templates by age and event.</li>
+<li>The coach’s assessment of technique, checkpoint by checkpoint in the video.</li>
+<li>A button in the messages to report racism and hate.</li>
+</ul>
+<h4>The code of conduct</h4>
+<p>The rules are simple: we show respect, we write kindly in the app, we look after our bodies, we protect each other’s data and we are honest. The code also explains how to report something and what happens if someone breaks it.</p>
 </div>
 </details>
 </section>
 <section id="vuxna" class="vag" aria-labelledby="vuxna-rubrik">
-<p class="etikett">För vuxna idrottare</p>
-<h3 id="vuxna-rubrik">Samma verktyg, vuxen ton</h3>
-<p class="vag-ingress">För juniorer, seniorer, veteraner och motionärer.</p>
+<p class="etikett">For adult athletes</p>
+<h3 id="vuxna-rubrik">The same tools, a grown-up tone</h3>
+<p class="vag-ingress">For juniors, seniors, masters and recreational athletes.</p>
 <ul class="bockar" role="list">
-<li>Logga passen och resultaten i alla grenar.</li>
-<li>Bygg egna pass efter din nivå och det du vill öva på.</li>
-<li>Träna på egen hand med en personlig plan, eller tillsammans med din klubb.</li>
+<li>Log your sessions and results in every event.</li>
+<li>Build your own sessions for your level and what you want to work on.</li>
+<li>Train on your own with a personal plan, or together with your club.</li>
 </ul>
 <details class="las-mer">
-<summary><span>Läs mer för vuxna</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<summary><span>Read more for adults</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="las-mer-text">
-<p>Skadeskyddet gäller alla åldrar. Regler som bara bygger på studier av unga används bara för unga, och för vuxna visar appen trender tills det finns en källa.</p>
+<h4>Sessions for your level</h4>
+<p>You choose your own level: beginner, experienced or advanced. Then you choose your event, what you want to work on and how much time you have, and the app builds a session from the exercise library.</p>
+<p>If the app says “Take it easy”, the session gets lighter. You can change the order, mark favourites with a star and leave out exercises that don’t suit you.</p>
+<p>Every session has a list of the equipment, and a finished session is logged with one tap.</p>
+<h4>The camera</h4>
+<p>See your technique in slow motion with checkpoints for each event, such as the block in the javelin and the take-off in the long jump.</p>
+<p>If the video is not enough for a reliable measurement, the app says so honestly.</p>
+<p>The finish camera takes the time with two phones. You enter the official distance or height yourself.</p>
+<h4>The AI coach</h4>
+<p>The coach knows your event, your age, your latest sessions and your personal bests. Ask it to build today’s session, and it also explains why the session looks the way it does.</p>
+<p>You can talk to the coach and speak your log, for example “Throwing for ninety minutes, felt about right”. You see and can change everything before it is saved, and the audio is never saved.</p>
+<p>Learn has guides for every event, short lessons and mental preparation before competitions.</p>
+<h4>Watches and heart rate</h4>
+<p>With your permission, the app gets workouts and heart rate from Apple Health on iPhone and from Health Connect on Android. Apple Watch, for example, sends its workouts there.</p>
+<h4>Injury prevention</h4>
+<p>The injury prevention works for all ages. Rules that only build on studies of young people are only used for young people, and for adults the app shows trends until there is a source.</p>
+<h4>More in the app</h4>
+<ul class="bockar" role="list">
+<li>The log works without a connection and syncs when you are back online.</li>
+<li>The voice coach tells you the next exercise and the rest in your earphones.</li>
+<li>A new personal best becomes a card you can share, and at the end of the season you get a calm summary.</li>
+</ul>
 </div>
 </details>
 </section>
 <section id="unga" class="vag" aria-labelledby="unga-rubrik">
-<p class="etikett">För unga och föräldrar</p>
-<h3 id="unga-rubrik">Tryggt för barn och unga</h3>
+<p class="etikett">For young people and parents</p>
+<h3 id="unga-rubrik">Safe for children and young people</h3>
 <ul class="bockar" role="list">
-<li>Är barnet under 13 år säger en förälder ja till kontot.</li>
-<li>Inga öppna profiler och ingen chatt mellan främlingar och barn.</li>
-<li>Snälla ord som ”Ta det lugnt den här veckan”, och beröm för vila. Appen lockar aldrig någon att träna mer än de borde.</li>
+<li>If the child is under 13, a parent says yes to the account.</li>
+<li>No public profiles and no chat between strangers and children.</li>
+<li>Kind words like “Take it easy this week”, and praise for rest. The app never pushes anyone to train more than they should.</li>
 </ul>
 <details class="las-mer">
-<summary><span>Läs mer om barn och föräldrar</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<summary><span>Read more about children and parents</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="las-mer-text">
+<h4>The parent’s yes</h4>
+<p>Age is always filled in when the account is created. If the child is under 13, a parent enters their name and email and ticks their yes, and we email the parent.</p>
+<p>If the child has no email of their own, an address the parent manages is fine. The parent then uses a different address for their yes.</p>
 <ul class="bockar" role="list">
-<li>Innan föräldern har sagt ja är AI-coachen och klubbens topplista låsta.</li>
-<li>Tills barnet är myndigt godkänner en förälder också betalningen.</li>
+<li>Until the parent has said yes, the AI coach and the club leaderboard are locked.</li>
+<li>Until the child is an adult, a parent also approves the payment.</li>
 </ul>
-<p>Vi säljer aldrig några uppgifter.</p>
+<h4>No pressure to train more</h4>
+<p>There are no streaks, no points and no “train every day”.</p>
+<p>Reminders are gentle, such as “Log today’s session?” after a training day, and they can be turned off.</p>
+<h4>What others can see</h4>
+<p>A shared personal best never shows the club or the surname until the athlete is an adult.</p>
+<p>We never sell any data.</p>
+<h4>If something is serious</h4>
+<p>The AI coach always shows that you call 112 in an emergency.</p>
+<p><a href="barn.html">How we protect children</a></p>
 </div>
 </details>
 </section>
@@ -289,143 +494,145 @@
 </section>
 <section id="priser" class="avsnitt pris-avsnitt" aria-labelledby="priser-rubrik">
 <div class="avsnitt-huvud">
-<p class="etikett">Priser</p>
-<h2 id="priser-rubrik">Tydliga priser. Ingen reklam.</h2>
-<p class="ingress">Alla planer börjar med <span class="nyckel">14 dagar gratis</span>.</p>
+<p class="etikett">Pricing</p>
+<h2 id="priser-rubrik">Clear prices. No ads.</h2>
+<p class="ingress">Every plan starts with <span class="nyckel">14 days free</span>.</p>
 </div>
 <table class="pristabell" role="table">
-<caption class="dold">Planerna med pris, AI-coachen och videoanalyser</caption>
-<thead role="rowgroup" class="dold"><tr role="row"><th scope="col" role="columnheader">Plan</th><th scope="col" role="columnheader">Pris</th><th scope="col" role="columnheader">AI-coachen per månad</th><th scope="col" role="columnheader">Videoanalyser</th></tr></thead>
+<caption class="dold">The plans with price, AI coach and video analyses</caption>
+<thead role="rowgroup" class="dold"><tr role="row"><th scope="col" role="columnheader">Plan</th><th scope="col" role="columnheader">Price</th><th scope="col" role="columnheader">AI coach per month</th><th scope="col" role="columnheader">Video analyses</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row" class="plan" data-plan="personlig_bas"><th scope="row" role="rowheader"><span class="plan-namn">Personlig Bas</span> <span class="plan-vem">För en idrottare</span></th><td role="cell"><span class="pris">449 kr/år</span> <span class="pris-under">eller 49 kr/mån</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI-coachen per månad</span> <span class="ai">100 frågor med Snabb</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Videoanalyser</span> Obegränsade</td></tr>
-<tr role="row" class="plan vald" data-plan="personlig_pro"><th scope="row" role="rowheader"><span class="plan-namn">Personlig Pro</span> <span class="plan-vem">För en idrottare</span></th><td role="cell"><span class="pris">899 kr/år</span> <span class="pris-under">eller 99 kr/mån</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI-coachen per månad</span> <span class="ai">100 frågor med Smart och 100 med Snabb</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Videoanalyser</span> Obegränsade</td></tr>
-<tr role="row" class="plan ny-grupp" data-plan="klubb_bas"><th scope="row" role="rowheader"><span class="plan-namn">Klubb Bas</span> <span class="plan-vem">Upp till 30 idrottare</span></th><td role="cell"><span class="pris">2 999 kr/år</span> <span class="pris-under">mot faktura</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI-coachen per månad</span> <span class="ai">100 frågor med Snabb</span> <span class="pris-under">för varje idrottare</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Videoanalyser</span> Obegränsade</td></tr>
-<tr role="row" class="plan" data-plan="klubb_pro"><th scope="row" role="rowheader"><span class="plan-namn">Klubb Pro</span> <span class="plan-vem">Upp till 60 idrottare</span></th><td role="cell"><span class="pris">5 999 kr/år</span> <span class="pris-under">mot faktura</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI-coachen per månad</span> <span class="ai">100 frågor med Smart och 100 med Snabb</span> <span class="pris-under">för varje idrottare</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Videoanalyser</span> Obegränsade</td></tr>
+<tr role="row" class="plan" data-plan="personlig_bas"><th scope="row" role="rowheader"><span class="plan-namn">Personal Basic</span> <span class="plan-vem">For one athlete</span></th><td role="cell"><span class="pris">449 SEK per year</span> <span class="pris-under">or 49 SEK per month</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI coach per month</span> <span class="ai">100 questions with Fast</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Video analyses</span> Unlimited</td></tr>
+<tr role="row" class="plan vald" data-plan="personlig_pro"><th scope="row" role="rowheader"><span class="plan-namn">Personal Pro</span> <span class="plan-vem">For one athlete</span></th><td role="cell"><span class="pris">899 SEK per year</span> <span class="pris-under">or 99 SEK per month</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI coach per month</span> <span class="ai">100 questions with Smart and 100 with Fast</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Video analyses</span> Unlimited</td></tr>
+<tr role="row" class="plan ny-grupp" data-plan="klubb_bas"><th scope="row" role="rowheader"><span class="plan-namn">Club Basic</span> <span class="plan-vem">Up to 30 athletes</span></th><td role="cell"><span class="pris">2,999 SEK per year</span> <span class="pris-under">by invoice</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI coach per month</span> <span class="ai">100 questions with Fast</span> <span class="pris-under">for each athlete</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Video analyses</span> Unlimited</td></tr>
+<tr role="row" class="plan" data-plan="klubb_pro"><th scope="row" role="rowheader"><span class="plan-namn">Club Pro</span> <span class="plan-vem">Up to 60 athletes</span></th><td role="cell"><span class="pris">5,999 SEK per year</span> <span class="pris-under">by invoice</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">AI coach per month</span> <span class="ai">100 questions with Smart and 100 with Fast</span> <span class="pris-under">for each athlete</span></td><td role="cell"><span class="cell-namn" aria-hidden="true">Video analyses</span> Unlimited</td></tr>
 </tbody>
 </table>
-<p class="pris-moms">Alla priser är i svenska kronor, inklusive moms. Appen är inte släppt än, så inget går att köpa i dag.</p>
+<p class="pris-moms">All prices are in Swedish kronor (SEK), including VAT. The app is not released yet, so nothing can be bought today.</p>
 <div class="pris-not">
-<h3>Inga dolda tak</h3>
-<p>Coachen visar alltid hur många frågor du har kvar. När de är slut kan du fortfarande läsa dina gamla svar.</p>
+<h3>No hidden limits</h3>
+<p>The coach always shows how many questions you have left. When they run out, you can still read your old answers.</p>
 <details class="las-mer">
-<summary><span>Läs mer om planerna</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<summary><span>Read more about the plans</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="las-mer-text">
-<p>Frågorna fylls på den första dagen i varje månad. Med Pro kan du byta till det andra valet om det ena är slut, och du kan alltid läsa allt i Lär dig.</p>
+<h4>Basic or Pro</h4>
+<p>Both have the log, injury prevention, the camera, Learn and the AI coach. Pro also gives you Smart and a plan that works backwards from a goal, such as a distance by June, week by week.</p>
+<p>Video analyses run on your phone and cost us nothing. That is why they are unlimited in every plan.</p>
+<h4>Questions for the coach</h4>
+<p>The questions refill on the first day of every month. With Pro you can switch to the other choice if one runs out, and you can always read everything in Learn.</p>
+<p>Answers from Learn don’t use up a question. The coach looks there first and only uses the AI when it is needed.</p>
+<h4>How to pay</h4>
+<ul class="bockar" role="list">
+<li>Personal plans are paid with Swish or in the App Store and Google Play, and if you have paid on the web, it works in the app too.</li>
+<li>Paying for a whole year costs less than paying every month.</li>
+<li>You get a reminder before the free trial ends, and you can cancel at any time.</li>
+<li>Prices and payment methods may change before the app is released.</li>
+</ul>
 </div>
 </details>
 </div>
 </section>
-<section id="merch" class="merch" aria-labelledby="merch-rubrik">
-<div class="merch-text">
-<p class="etikett">Kläder och mer</p>
-<h2 id="merch-rubrik">Merch kommer snart</h2>
-<p class="merch-mening">T-shirts, huvtröjor, en mugg och klistermärken från vår gamla hemsida. Det går inte att köpa något än.</p>
+<section id="om-oss" class="avsnitt om-oss" aria-labelledby="om-oss-rubrik">
+<div class="avsnitt-huvud">
+<p class="etikett">About us</p>
+<h2 id="om-oss-rubrik">Built by an athlete.</h2>
 </div>
-<ul class="merch-lista" role="list">
-<li class="merch-sak" data-merch="tshirt_herr">
-<figure>
-<img src="bilder/merch-tshirt-herr-612.webp" srcset="bilder/merch-tshirt-herr-400.webp 400w, bilder/merch-tshirt-herr-612.webp 612w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="612" height="459" alt="Vit t-shirt för herr med ett litet svart D på bröstet, på en man i beige byxor." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">T-shirt</span> <span class="merch-tagg">Herr</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="tshirt_dam">
-<figure>
-<img src="bilder/merch-tshirt-dam-628.webp" srcset="bilder/merch-tshirt-dam-400.webp 400w, bilder/merch-tshirt-dam-628.webp 628w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="628" height="471" alt="Vit t-shirt för dam med ett litet svart D på bröstet, på en kvinna i jeans." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">T-shirt</span> <span class="merch-tagg">Dam</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="tshirt_ungdom">
-<figure>
-<img src="bilder/merch-tshirt-ungdom-620.webp" srcset="bilder/merch-tshirt-ungdom-400.webp 400w, bilder/merch-tshirt-ungdom-620.webp 620w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="620" height="465" alt="Vit t-shirt för ungdom med ett litet svart D på bröstet, på en tjej i ljusa jeans." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">T-shirt</span> <span class="merch-tagg">Ungdom</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="tshirt_barn">
-<figure>
-<img src="bilder/merch-tshirt-barn-624.webp" srcset="bilder/merch-tshirt-barn-400.webp 400w, bilder/merch-tshirt-barn-624.webp 624w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="624" height="468" alt="Vit t-shirt för barn med ett litet svart D på bröstet, på ett litet barn i gröna shorts." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">T-shirt</span> <span class="merch-tagg">Barn</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="huvtroja_vuxen">
-<figure>
-<img src="bilder/merch-huvtroja-vuxen-620.webp" srcset="bilder/merch-huvtroja-vuxen-400.webp 400w, bilder/merch-huvtroja-vuxen-620.webp 620w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="620" height="465" alt="Ljusgrå huvtröja för vuxna framifrån och bakifrån: ett litet D på bröstet och ett stort D med Indoor Distance i en ring på ryggen." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">Huvtröja</span> <span class="merch-tagg">Vuxen</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="huvtroja_ungdom">
-<figure>
-<img src="bilder/merch-huvtroja-ungdom-620.webp" srcset="bilder/merch-huvtroja-ungdom-400.webp 400w, bilder/merch-huvtroja-ungdom-620.webp 620w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="620" height="465" alt="Ljusgrå huvtröja för ungdom med ett litet D på bröstet, på en kille." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">Huvtröja</span> <span class="merch-tagg">Ungdom</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="huvtroja_barn">
-<figure>
-<img src="bilder/merch-huvtroja-barn-708.webp" srcset="bilder/merch-huvtroja-barn-400.webp 400w, bilder/merch-huvtroja-barn-708.webp 708w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="708" height="531" alt="Grå huvtröja för barn framifrån och bakifrån: ett litet D på bröstet och ett stort D med Indoor Distance i en ring på ryggen." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">Huvtröja</span> <span class="merch-tagg">Barn</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="mugg">
-<figure>
-<img src="bilder/merch-mugg-620.webp" srcset="bilder/merch-mugg-400.webp 400w, bilder/merch-mugg-620.webp 620w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="620" height="465" alt="Vit mugg med ett stort svart D och Indoor Distance i en ring runt." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">Mugg</span></figcaption>
-</figure>
-</li>
-<li class="merch-sak" data-merch="klistermarke">
-<figure>
-<img src="bilder/merch-klistermarke-624.webp" srcset="bilder/merch-klistermarke-400.webp 400w, bilder/merch-klistermarke-624.webp 624w" sizes="(min-width: 1212px) 209px, (min-width: 900px) 17vw, (min-width: 712px) 31vw, 45vw" width="624" height="468" alt="Runda vita klistermärken med ett D och Indoor Distance i en ring, på locket till en dator." decoding="async" loading="lazy">
-<figcaption><span class="merch-namn">Klistermärke</span></figcaption>
-</figure>
-</li>
+<div class="om-oss-text">
+<p class="om-oss-forsta">Indoor Distance is built by Simon Eriksson Schärlund, 15, from Gothenburg, Sweden. Simon does several track and field events.</p>
+<p>There was no athletics app that builds sessions by age and event, with injury prevention and in Swedish. Simon likes building things, so he started building one himself.</p>
+<p>Follow the build on Instagram and TikTok: <a href="https://www.instagram.com/indoordistance.se/" rel="noopener">@indoordistance.se</a></p>
+<details class="las-mer">
+<summary><span>Read more</span><svg class="pil-sida" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+<div class="las-mer-text">
+<h3>Where we are now</h3>
+<p>The website was built first, and now the app is being finished. All versions are built from the same code.</p>
+<h3>What must be true before the app is released</h3>
+<ul class="bockar" role="list">
+<li>All tests pass, and no errors show up.</li>
+<li>A real club has tested the app for several weeks, and the athletes log every week.</li>
+<li>The AI coach has passed our test questions with the right sources.</li>
+<li>Everything we promise parents really works.</li>
+<li>The home screen opens quickly on an ordinary phone.</li>
+<li>The app meets the accessibility requirements.</li>
 </ul>
+<h3>Finished rather than fast</h3>
+<p>We would rather work longer and include a lot than release something unfinished.</p>
+</div>
+</details>
+</div>
 </section>
 <section id="fragor" class="avsnitt fragor-avsnitt" aria-labelledby="fragor-rubrik">
 <div class="fragor-text">
-<p class="etikett">Vanliga frågor</p>
-<h2 id="fragor-rubrik">Frågor och svar</h2>
-<p class="fragor-fot">Hittar du inte svaret? <a href="mailto:info@indoordistance.com">Skriv till info@indoordistance.com</a></p>
+<p class="etikett">Common questions</p>
+<h2 id="fragor-rubrik">Questions and answers</h2>
+<p class="fragor-fot">Can’t find the answer? <a href="mailto:info@indoordistance.com">Write to info@indoordistance.com</a></p>
 </div>
 <div class="fragor-lista">
 <details class="fraga">
-<summary><span>När kommer appen?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Appen släpps när allt är klart och en riktig klubb har testat den i fyra veckor. Därför lovar vi inget datum. Vill du veta när den kommer kan du ställa dig på väntelistan.</p>
+<summary><span>When is the app coming?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>The app will be released when everything is ready and a real club has tested it for four weeks. That is why we do not promise a date. If you want to know when it comes, join the waitlist.</p>
 </details>
 <details class="fraga">
-<summary><span>Vad kan AI-coachen?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Den svarar på frågor om träning, återhämtning och hälsa i idrotten. Den använder bara källor ur vårt kontrollerade bibliotek och hittar aldrig på källor. Den ställer inga diagnoser. Gör något ont ber den dig prata med din tränare, en vuxen eller en fysioterapeut. Det står alltid tydligt att det är en AI som svarar, och appen frågar om lov innan något skickas till den.</p>
+<summary><span>What can the AI coach do?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>It answers questions about training, recovery and health in sport. It only uses sources from our checked library and never makes up sources. It never gives diagnoses. If something hurts, it asks you to talk to your coach, an adult or a physiotherapist. It is always clear that an AI is answering, and the app asks for permission before anything is sent to it.</p>
 </details>
 <details class="fraga">
-<summary><span>Vad är Smart och Snabb?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Det är två sätt för AI-coachen att svara. Smart är bäst på svåra frågor och träningsplaner men svarar lite långsammare. Snabb svarar snabbast och passar för korta frågor. Med Pro väljer du själv i coachen. Båda är Claude, en AI från Anthropic.</p>
+<summary><span>What are Smart and Fast?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>They are two ways for the AI coach to answer. Smart is best at hard questions and training plans but answers a little more slowly. Fast answers fastest and suits short questions. With Pro you choose in the coach. Both are Claude, an AI from Anthropic.</p>
 </details>
 <details class="fraga">
-<summary><span>Vad händer med filmerna jag tar?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Filmerna stannar i din telefon. Analysen görs i telefonen, och bara siffrorna sparas, till exempel en tid eller en vinkel. Filmerna laddas aldrig upp till oss.</p>
+<summary><span>What happens to the videos I record?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Your videos stay on your phone. The analysis runs on the phone, and only the numbers are saved, for example a time or an angle. Videos are never uploaded to us.</p>
 </details>
 <details class="fraga">
-<summary><span>Fungerar appen för min gren och min telefon?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Appen är för friidrottens alla grenar: sprint, häck, distans, hopp och kast. Det räcker med en vanlig mobil med kamera. iPhone-appen kommer först och sedan Android och en webbversion. Tränare kan också använda appen på iPad.</p>
+<summary><span>Does the app work for my event and my phone?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>The app is for all track and field events: sprints, hurdles, distance, jumps and throws. A normal phone with a camera is enough. The iPhone app comes first, then Android and a web version. Coaches can also use the app on iPad.</p>
 </details>
 <details class="fraga">
-<summary><span>Vilka språk finns?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Den här sidan finns på åtta språk: svenska, engelska, spanska, franska, tyska, portugisiska, japanska och italienska. Appen får samma språk, och AI-coachen svarar på det språk du har valt. Översättningarna är gjorda med AI och granskas av någon som har språket som modersmål innan appen släpps.</p>
+<summary><span>Which languages are there?</span><svg class="pil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>This page is available in eight languages: Swedish, English, Spanish, French, German, Portuguese, Japanese and Italian. The app gets the same languages, and the AI coach answers in the language you have chosen. The translations are made with AI and will be checked by native speakers before the app is released.</p>
 </details>
 </div>
 </section>
 <section id="varderingar" class="varderingar" aria-labelledby="varderingar-rubrik">
-<p class="etikett">Våra värderingar</p>
-<h2 id="varderingar-rubrik">För mänskliga rättigheter. Mot rasism.</h2>
-<p class="varderingar-text">Indoor Distance står upp för mänskliga rättigheter och är en tydlig motståndare till rasism.</p>
+<p class="etikett">Our values</p>
+<h2 id="varderingar-rubrik">For human rights. Against racism.</h2>
+<p class="varderingar-text">Indoor Distance stands up for human rights and is a clear opponent of racism.</p>
 </section>
 <section id="vantelista" class="avsnitt vantelista" aria-labelledby="vantelista-rubrik">
 <div class="avsnitt-huvud mitt">
-<p class="etikett">Väntelistan</p>
-<h2 id="vantelista-rubrik">Bli först att få veta.</h2>
-<p class="ingress">Skicka ett mejl, så hör vi av oss när appen släpps. Skriv gärna om du är idrottare, tränare eller förälder.</p>
-<div class="knappar">
-<a class="knapp-stor" href="mailto:info@indoordistance.com?subject=V%C3%A4ntelistan&amp;body=Hej%21%0D%0A%0D%0AJag%20vill%20st%C3%A5%20p%C3%A5%20v%C3%A4ntelistan%20f%C3%B6r%20Indoor%20Distance.%0D%0A%0D%0AJag%20%C3%A4r%20%28idrottare%2C%20tr%C3%A4nare%2C%20f%C3%B6r%C3%A4lder%20eller%20klubb%29%3A%20%0D%0AKlubb%20%28frivilligt%29%3A%20%0D%0A">Ställ dig på väntelistan</a>
+<p class="etikett">Waitlist</p>
+<h2 id="vantelista-rubrik">Be the first to know.</h2>
+<p class="ingress">We will let you know when the app is released. Invite others to move up the queue.</p>
 </div>
-<p class="vantelista-adress">Öppnas inget mejlprogram? Skriv till <a href="mailto:info@indoordistance.com">info@indoordistance.com</a></p>
-<p class="vantelista-skydd">Inget sparas på hemsidan. Mejlet hamnar i vår inkorg, och du kan när som helst be oss ta bort det.</p>
+<div class="formkort">
+<form class="formular" data-vantelista data-url="https://eousynkptffcvxgcapvp.supabase.co" data-nyckel="sb_publishable_hX-GcVSo3-KSp0A5Yjx4wQ_YA9v3jJE" data-text-skickar="Sending …" data-text-fel_epost="Enter a valid email address." data-text-fel_roll="Choose what you are." data-text-fel_klubb="The club name is too long." data-text-finns="This address is already on the waitlist. If you saved your own link, you can see your place there." data-text-for_manga="Lots of people are signing up right now. Wait a minute and try again." data-text-fel_natet="It could not be sent. Check your connection and try again, or email us." data-text-fel_server="Something went wrong on our side. Try again in a moment, or email us." data-text-klar="Done! You are on the waitlist." data-text-plats="Your place: {plats} of {antal}" data-text-inbjudna="People who signed up with your link: {antal}" data-text-kopierad="Copied!" data-text-dela="Join the waitlist for Indoor Distance, the athletics app being built right now." novalidate hidden>
+<p class="inbjuden-notis" data-inbjuden-notis hidden>A friend invited you. Welcome!</p>
+<div class="falt"><label for="vl-epost">Email</label><input id="vl-epost" name="epost" type="email" autocomplete="email" inputmode="email" maxlength="254" required></div>
+<fieldset class="falt val-rad"><legend>I am</legend><label class="val"><input type="radio" name="roll" value="idrottare" required><span>An athlete</span></label><label class="val"><input type="radio" name="roll" value="tranare" required><span>A coach</span></label><label class="val"><input type="radio" name="roll" value="foralder" required><span>A parent</span></label><label class="val"><input type="radio" name="roll" value="klubb" required><span>A club</span></label></fieldset>
+<div class="falt"><label for="vl-klubb">Club (optional)</label><input id="vl-klubb" name="klubb" type="text" autocomplete="organization" maxlength="80"></div>
+<input name="inbjuden" type="hidden" value="">
+<div class="falla dold" aria-hidden="true"><label for="vl-hemsida">Hemsida</label><input id="vl-hemsida" name="hemsida" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="knapp-stor" type="submit">Join the waitlist</button>
+<p class="formstatus" data-status role="status" aria-live="polite"></p>
+<p class="formliten">Under 13? Ask a parent to sign you up.</p>
+<p class="formliten">We store what you enter on a server in the EU, only for the waitlist. <a href="integritet.html">Read about privacy</a></p>
+</form>
+<div class="vl-klar" data-vl-klar hidden>
+<h3 tabindex="-1">Done! You are on the waitlist.</h3>
+<p class="vl-plats" data-plats></p>
+<p class="formliten" data-inbjudna></p>
+<h4>Invite others and move up</h4>
+<p>Every friend who joins the list with your link moves you up 5 places.</p>
+<div class="lank-rad"><label class="dold" for="vl-lank">Invite others and move up</label><input id="vl-lank" data-inbjudan type="text" readonly><button class="knapp-liten" type="button" data-kopiera>Copy link</button><button class="knapp-liten" type="button" data-dela hidden>Share</button></div>
+<p class="formliten">Save your own link to check your place later: <a data-egen href="#vantelista"></a></p>
+</div>
+<div class="vl-reserv" data-vl-reserv>
+<div class="knappar">
+<a class="knapp-stor" href="mailto:info@indoordistance.com?subject=Waitlist&amp;body=Hi%21%0D%0A%0D%0AI%20would%20like%20to%20join%20the%20waitlist%20for%20Indoor%20Distance.%0D%0A%0D%0AI%20am%20%28athlete%2C%20coach%2C%20parent%20or%20club%29%3A%20%0D%0AClub%20%28optional%29%3A%20%0D%0A">Join the waitlist</a>
+</div>
+<p class="vantelista-adress">No email app opening? Write to <a href="mailto:info@indoordistance.com">info@indoordistance.com</a></p>
+</div>
 </div>
 </section>
 </main>
@@ -433,11 +640,11 @@
 <div class="sidfot-inre">
 <div class="sidfot-om">
 <p class="sidfot-marke">Indoor Distance</p>
-<p>Träningslogg, kamera, AI-coach och skadeskydd för friidrott, på ett ställe.</p>
-<p class="liten">Görs av Simon Eriksson Schärlund.</p>
+<p>Training log, camera, AI coach and injury prevention for track and field, all in one place.</p>
+<p class="liten">Made by Simon Eriksson Schärlund.</p>
 </div>
 <div class="sidfot-kontakt">
-<h2 class="etikett">Kontakt</h2>
+<h2 class="etikett">Contact</h2>
 <ul>
 <li><a href="mailto:info@indoordistance.com">info@indoordistance.com</a></li>
 <li><a href="https://www.instagram.com/indoordistance.se/" rel="noopener">Instagram <span class="konto">@indoordistance.se</span></a></li>
@@ -446,17 +653,22 @@
 </div>
 </div>
 <div class="sidfot-rad">
-<p>Ingen reklam, ingen spårning och inga kakor på den här sidan.</p>
-<nav aria-label="Om hemsidan">
+<p>No ads, no tracking and no cookies on this site.</p>
+<nav aria-label="About this site">
 <ul class="sidfot-sidor">
-<li><a href="integritet.html">Integritet</a></li>
-<li><a href="kontakt.html">Kontakt</a></li>
+<li><a href="vetenskap.html">The science</a></li>
+<li><a href="barn.html">How we protect children</a></li>
+<li><a href="tillganglighet.html">Accessibility</a></li>
+<li><a href="integritet.html">Privacy</a></li>
+<li><a href="kontakt.html">Contact</a></li>
 </ul>
 </nav>
 </div>
 </footer>
+<script defer src="js/topp.js"></script>
 <script defer src="js/vendor/gsap.min.js"></script>
 <script defer src="js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="js/rorelse.js"></script>
+<script defer src="js/formular.js"></script>
 </body>
 </html>

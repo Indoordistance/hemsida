@@ -1,0 +1,28 @@
+# Indoor Distance
+
+> En app för friidrott med träningslogg, kamera, AI-coach och skadeskydd som bygger på forskning. För klubbar, vuxna idrottare, unga och föräldrar.
+
+Appen släpps när allt är klart och en riktig klubb har testat den i fyra veckor.
+
+## Sidor
+- [Startsidan](https://indoordistance.com/sv/)
+- [Vetenskapen](https://indoordistance.com/sv/vetenskap.html)
+- [Så skyddar vi barn](https://indoordistance.com/sv/barn.html)
+- [Tillgänglighet](https://indoordistance.com/sv/tillganglighet.html)
+- [Integritet](https://indoordistance.com/sv/integritet.html)
+- [Kontakt](https://indoordistance.com/sv/kontakt.html)
+
+## English
+
+> A track and field app with a training log, camera, AI coach and injury prevention based on research. For clubs, adult athletes, young athletes and parents.
+
+The app will be released when everything is ready and a real club has tested it for four weeks.
+
+- [Home page](https://indoordistance.com/)
+- [The science](https://indoordistance.com/vetenskap.html)
+- [How we protect children](https://indoordistance.com/barn.html)
+- [Accessibility](https://indoordistance.com/tillganglighet.html)
+- [Privacy](https://indoordistance.com/integritet.html)
+- [Contact](https://indoordistance.com/kontakt.html)
+
+Kontakt / contact: info@indoordistance.com
