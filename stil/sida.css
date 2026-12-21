@@ -54,6 +54,7 @@
      sand, så på ljust är det den svaga texten (#5E625F, 4,97:1 på sand och 5,6:1 på papper) och på mörkt krämvitt
      med 66 % (cirka 6,9:1 på #0B1D1E). Nyckelorden i ingresserna står i textfärgen. */
   --gra: var(--svag);
+  --gra-tegel: #434845;      /* grått på löpskolningens tegel (5,1:1) */
   --gra-mork: rgba(246, 243, 236, .66);
 
   --rubrikfont: "Inter Tight", "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -519,28 +520,28 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
 .fjader-skarm { display: grid; }
 .fjader-skarm > .topp-bild { grid-area: 1 / 1; }
 
-/* Telefonerna snurrar in en i taget när sidan ritas (Simon 3 dec): vänster och höger från sidorna, sist mitten fram.
-   Bara transform (aldrig opacity: telefonerna syns direkt och är sidans största bild). Varje lager vrids runt sin egen
+/* Sidotelefonerna snurrar in bakom mitten (Simon 3 dec: från sidorna; sedan SEO-granskningen 11 dec, H4, står mitten
+   still och syns direkt, eftersom den är sidans största bild och det första man ska se). Varje lager vrids runt sin egen
    telefons mitt (--mitt-*, uppmätt i lagren). animation-fill-mode: backwards, så att inget transform finns kvar
    efteråt. Kortare och mindre på mobilen, och inget alls med "Minska rörelse" eller utan JavaScript (scripting), så
    att de två ser likadana ut, som all annan rörelse på sidan. */
 .lager-vanster { --snurr-mitt: var(--mitt-vanster); }
 .lager-hoger { --snurr-mitt: var(--mitt-hoger); }
-.lager-mitten { --snurr-mitt: var(--mitt-mitten); }
 .fjader-skarm {
-  --mitt-vanster: 24.9% 51.3%; --mitt-mitten: 50% 46.3%; --mitt-hoger: 75.1% 51.3%;
-  --snurr-x: 26%; --snurr-y: 8%; --snurr-vinkel: 34deg; --snurr-tid: 1.25s; --snurr-paus: .28s;
+  --mitt-vanster: 24.9% 51.3%; --mitt-hoger: 75.1% 51.3%;
+  --snurr-x: 26%; --snurr-y: 8%; --snurr-vinkel: 34deg; --snurr-tid: 1.25s;
 }
 /* Sedan Simon 4 dec ("animationer faktiskt fungerar") startar snurren när js/topp.js sätter klassen "snurra", och det
-   gör skriptet när alla tre bilderna är avkodade. Förut startade den när sidan ritades, och på ett långsamt nät var den
-   klar innan bilderna kom. Tills dess är telefonerna osynliga (de har ändå inte ritats). Kommer skriptet aldrig syns
-   de ändå efter 3 s (telefon-reserv), och "utan-snurr" (skriptet kom för sent) visar dem direkt utan snurr. */
+   gör skriptet när sidotelefonernas två bilder är avkodade. Förut startade den när sidan ritades, och på ett långsamt
+   nät var den klar innan bilderna kom. Tills dess är sidotelefonerna osynliga; mitten syns hela tiden (H4). Kommer
+   skriptet aldrig syns de ändå efter 3 s (telefon-reserv), och "utan-snurr" (skriptet kom för sent) visar dem direkt
+   utan snurr. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .fjader-skarm:not(.snurra, .utan-snurr) > .topp-bild { opacity: 0; animation: telefon-reserv .01s 3s forwards; }
-  .fjader-skarm.snurra > .topp-bild { transform-origin: var(--snurr-mitt); animation: var(--snurr-tid) cubic-bezier(.16, 1, .3, 1) .08s backwards; }
-  .fjader-skarm.snurra > .lager-vanster { animation-name: snurr-vanster; }
-  .fjader-skarm.snurra > .lager-hoger { animation-name: snurr-hoger; }
-  .fjader-skarm.snurra > .lager-mitten { animation-name: snurr-mitten; animation-delay: var(--snurr-paus); }
+  .fjader-skarm:not(.snurra, .utan-snurr) > .topp-bild:not(.lager-mitten) { opacity: 0; animation: telefon-reserv .01s 3s forwards; }
+  .fjader-skarm.snurra > .topp-bild:not(.lager-mitten) { transform-origin: var(--snurr-mitt); animation: var(--snurr-tid) cubic-bezier(.16, 1, .3, 1) .08s backwards; }
+  /* .topp-bild i väljaren: lika stark som raden ovanför (som har :not), så att namnet inte skrivs över av "animation". */
+  .fjader-skarm.snurra > .topp-bild.lager-vanster { animation-name: snurr-vanster; }
+  .fjader-skarm.snurra > .topp-bild.lager-hoger { animation-name: snurr-hoger; }
 }
 @keyframes telefon-reserv { to { opacity: 1; } }
 @keyframes snurr-vanster {
@@ -549,10 +550,6 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
 }
 @keyframes snurr-hoger {
   from { transform: translate(var(--snurr-x), var(--snurr-y)) rotate(var(--snurr-vinkel)) scale(.84); }
-  to { transform: translate(0, 0) rotate(0deg) scale(1); }
-}
-@keyframes snurr-mitten {
-  from { transform: translate(0, calc(1.6 * var(--snurr-y))) rotate(calc(-.5 * var(--snurr-vinkel))) scale(.8); }
   to { transform: translate(0, 0) rotate(0deg) scale(1); }
 }
 /* Föremålen från Blender svävar runt telefonerna (Simon 4 dec, efter Whatnots start i 60fps.design): stoppuret och
@@ -593,7 +590,7 @@ html:lang(ja) .topp-avsnitt h1 { font-size: clamp(min(2rem, 10vw), 5.4vw + .5rem
   to { transform: translate3d(0, var(--svav-y), 0) rotate(calc(var(--lut) + var(--svav-vrid))); }
 }
 @media (max-width: 599.98px) {
-  .fjader-skarm { --snurr-x: 14%; --snurr-y: 5%; --snurr-vinkel: 22deg; --snurr-tid: .85s; --snurr-paus: .16s; }
+  .fjader-skarm { --snurr-x: 14%; --snurr-y: 5%; --snurr-vinkel: 22deg; --snurr-tid: .85s; }
   /* På mobilen fyller telefonerna hela bredden, så bara stoppuret och pratbubblan syns, ovanför sidotelefonerna. */
   .fjader-skarm { --svav-y: -6px; --svav-vrid: 2deg; }
   .svav-stoppur { width: 15%; left: 4%; top: -9%; }
@@ -831,6 +828,15 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
 .appkort-kamera .appkort-text > p:not(.etikett) { color: var(--mint); }
 .appkort-klubb { background: var(--salvia-ljus); }
 .appkort-ai { background: var(--kort); border: 1px solid var(--kant); }
+/* Simon 21 dec ("ny information"): styrkeprogrammet, skadeskyddet, övningsbanken och löpskolningen. På övningsbankens
+   ljusbruna och löpskolningens tegel (banans färg) är etiketten och texten ett mörkare grått, så att de har minst
+   4,5:1 (5,4:1 och 5,1:1). */
+.appkort-styrka { background: var(--sand); }
+.appkort-skadeskydd { background: var(--mint); }
+.appkort-ovningar { background: var(--tabellhuvud); }
+.appkort-ovningar :is(.etikett, .appkort-text > p:not(.etikett)) { color: var(--dampad); }
+.appkort-lopskolning { background: var(--tegel); }
+.appkort-lopskolning :is(.etikett, .appkort-text > p:not(.etikett)) { color: var(--gra-tegel); }
 
 /* Prickarna och play/paus: en fast mörk yta (som Apples rgba(42, 42, 45, .72)) med ljusa prickar. Rättningsrunda 1 av
    3f: ytan är den färg som det mörka glaset gav över #0B1D1E, men fast och utan backdrop-filter på alla bredder. Då ser
@@ -865,6 +871,99 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
 }
 .spela svg { width: 22px; height: 22px; }
 .hojd-styr[data-lage="spelar"] .ikon-spela, .hojd-styr:not([data-lage="spelar"]) .ikon-paus { display: none; }
+
+/* --- 4b. Se appen (Simon 21 dec 2026: "nya skärmdumpar", "Toppen + nytt avsnitt" och "testa att logga ett pass på en
+   konstgjord telefon") ---------------------------------------------------------------------------------------------
+   Skärmarna ur appen i en rad som scrollar i sidled (scroll-snap, som kortraden), med appens namn på skärmen och en rad
+   om vad den gör. Bilderna står längst ned i varje skärm, så att de ligger på linje fast texterna är olika långa.
+   Pilarna har hidden och visas av se_appen.js. Märkningen "Skiss – appen är under utveckling" står i en pill under
+   raden. Under den provtelefonen: Dagens pass i en telefon av CSS, med samma val som väntelistan (.val). */
+.se-appen { padding-inline: 0; }
+.se-appen .avsnitt-huvud { padding-inline: var(--kant-ut); }
+.se-appen .skarmar { margin: 0; }
+.skarmrad {
+  position: relative; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--sida-kant);
+  padding: 6px var(--sida-kant) 16px;
+  scrollbar-width: thin; scrollbar-color: rgba(29, 31, 30, .25) transparent;
+}
+.skarmrad:focus-visible { outline-offset: -3px; border-radius: var(--r-stor); }
+.skarmlista { display: flex; gap: clamp(18px, 2.4vw, 32px); width: max-content; margin: 0; padding: 0; list-style: none; }
+.app-skarm { display: flex; flex-direction: column; gap: 6px; width: min(300px, 66vw); scroll-snap-align: start; }
+.app-skarm h3 { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.15; letter-spacing: var(--spar-liten); }
+.app-skarm p { margin: 0 0 12px; color: var(--dampad); }
+.app-skarm img {
+  display: block; width: 100%; height: auto; margin-top: auto;
+  border: 1px solid var(--kant); border-radius: calc(var(--r-kort) * var(--hornskala));
+  box-shadow: 0 18px 40px rgba(29, 31, 30, .14), 0 2px 6px rgba(29, 31, 30, .08);
+}
+.skarm-styr { display: flex; justify-content: center; gap: 12px; margin-top: 18px; padding-inline: var(--kant-ut); }
+.skarm-styr[hidden] { display: none; }
+.skarm-pil {
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 1.5px solid var(--kant); border-radius: 50%; background: var(--kort); color: var(--text); cursor: pointer;
+}
+.skarm-pil .ikon { width: 22px; height: 22px; }
+.skarm-pil:disabled { color: var(--svag); cursor: default; }
+@media (hover: hover) and (pointer: fine) { .skarm-pil:hover:not(:disabled) { background: var(--mint); } }
+.skarmar figcaption {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: max-content; max-width: calc(100% - 2 * var(--kant-ut)); margin: 18px auto 0; padding: 8px 16px;
+  border: 1px solid var(--kant); border-radius: var(--r-pill); background: var(--kort);
+  font-size: .9375rem; line-height: 1.35; text-align: center;
+}
+.skarmar figcaption::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--petrol); }
+
+.prova {
+  display: grid; gap: clamp(28px, 4vw, 56px); align-items: center;
+  max-width: calc(var(--bredd) + 2 * var(--kant-ut)); margin: clamp(72px, 9vw, 120px) auto 0; padding-inline: var(--kant-ut);
+}
+.prova[hidden], .prova [hidden] { display: none; }
+.prova { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .prova { grid-template-columns: minmax(0, 1fr) auto; } }
+/* Med stor text på en smal skärm (320 px och 200 %, testet hemsida_stor_text_startsidan) krymper telefonen och dess
+   frågor med skärmen (en fieldset är annars aldrig smalare än sitt längsta ord), och långa ord bryts. */
+.prova > *, .prova-form .falt, .prova-form .val { min-width: 0; min-inline-size: 0; max-width: 100%; }
+:is(.prova-text h3, .prova-titel, .prova-form legend, .prova-kort h4, .prova-berom, .prova-lista li) {
+  overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto;
+}
+.prova-form .val span { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+.prova-text h3 { margin: 0 0 14px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: var(--spar-mellan); }
+.prova-text p { margin: 0 0 12px; max-width: 32em; color: var(--dampad); }
+.prova-text .prova-not { color: var(--text); font-weight: 700; }
+.prova-telefon {
+  justify-self: center; width: min(380px, 100%); padding: 10px;
+  border-radius: calc(50px * var(--hornskala)); background: var(--text);
+  box-shadow: 0 30px 60px rgba(29, 31, 30, .22), inset 0 0 0 2px rgba(255, 255, 255, .08);
+}
+.prova-skarm {
+  min-height: 600px; padding: 26px 16px 22px; border-radius: calc(41px * var(--hornskala));
+  background: linear-gradient(170deg, var(--topp-ljus) 0%, var(--topp-mitt) 40%, var(--salvia-ljus) 100%);
+}
+.prova-titel { margin: 0 0 4px; font-size: 1.75rem; line-height: 1.1; letter-spacing: var(--spar-mellan); }
+.prova-form, .prova-klart { display: grid; gap: 12px; }
+.prova-form .falt, .prova-kort {
+  padding: 14px; border: 1px solid rgba(255, 255, 255, .85); border-radius: 22px; background: rgba(255, 255, 255, .74);
+}
+.prova-form .val-rad { gap: 8px; }
+.prova-form .val-rad > legend { float: left; width: 100%; margin-bottom: 4px; font-size: 1.0625rem; }
+.prova-form .val span { min-height: 44px; padding: 8px 14px; font-size: 1.0625rem; }
+.prova-hjalp { margin: 0; color: var(--dampad); }
+:is(.prova-spara, .prova-igen) {
+  min-height: 52px; padding: 12px 20px; border: 0; border-radius: var(--r-pill);
+  background: var(--petrol); color: var(--petrol-text); font: inherit; font-weight: 700; cursor: pointer;
+}
+.prova-spara:disabled { background: var(--kort); color: var(--dampad); border: 1.5px solid var(--kant); cursor: default; }
+@media (hover: hover) and (pointer: fine) { :is(.prova-spara, .prova-igen):hover:not(:disabled) { background: var(--petrol-mork); } }
+.prova-klart:focus { outline: none; }
+.prova-berom { margin: 0; font-family: var(--rubrikfont); font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.prova-kort h4 { margin: 0 0 6px; font-size: 1.125rem; }
+.prova-vecka { margin: 0; font-weight: 700; }
+.prova-lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.prova-lista li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--linje); }
+.prova-lista li:first-child { padding-top: 0; border-top: 0; }
+.prova-rad-mer { color: var(--dampad); }
+.prova-ont { margin: 0; padding: 12px 14px; border: 1px solid var(--kant); border-radius: 16px; background: var(--kort); }
 
 /* --- 5. Ingångarna: tre spalter utan lådor, med en tunn linje överst --------------------------------------------- */
 .vagar { display: grid; gap: 48px clamp(28px, 4vw, 56px); grid-template-columns: minmax(0, 1fr); }

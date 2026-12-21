@@ -8,8 +8,10 @@ Appen släpps när allt är klart och en riktig klubb har testat den i fyra veck
 - [Startsidan](https://indoordistance.com/sv/)
 - [Vetenskapen](https://indoordistance.com/sv/vetenskap.html)
 - [Så skyddar vi barn](https://indoordistance.com/sv/barn.html)
+- [App för friidrottsklubbar och tränare](https://indoordistance.com/sv/klubbar.html)
 - [Tillgänglighet](https://indoordistance.com/sv/tillganglighet.html)
 - [Integritet](https://indoordistance.com/sv/integritet.html)
+- [Kakor och lagring](https://indoordistance.com/sv/kakor.html)
 - [Kontakt](https://indoordistance.com/sv/kontakt.html)
 
 ## English
@@ -21,8 +23,10 @@ The app will be released when everything is ready and a real club has tested it 
 - [Home page](https://indoordistance.com/)
 - [The science](https://indoordistance.com/vetenskap.html)
 - [How we protect children](https://indoordistance.com/barn.html)
+- [App for track and field clubs and coaches](https://indoordistance.com/klubbar.html)
 - [Accessibility](https://indoordistance.com/tillganglighet.html)
 - [Privacy](https://indoordistance.com/integritet.html)
+- [Cookies and storage](https://indoordistance.com/kakor.html)
 - [Contact](https://indoordistance.com/kontakt.html)
 
 Kontakt / contact: info@indoordistance.com
