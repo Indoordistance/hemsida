@@ -53,7 +53,7 @@
   // man "Spela" byts de utan glidning. Lägena står i data-lage på .hojd-styr: spelar, pausad eller stopp (sida.css
   // visar ikonen och fyller stapeln). Bara setTimeout och Date.now, så att testet kan styra tiden.
   function hojdpunkter() {
-    var rad = document.querySelector("[data-kortrad]");
+    var rad = document.querySelector("#appen [data-kortrad]");
     var styr = document.querySelector(".hojd-styr");
     if (!rad || !styr || !("IntersectionObserver" in window)) return;
     var kort = alla(".appkort", rad);

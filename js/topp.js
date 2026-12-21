@@ -1,9 +1,11 @@
-/* Telefonerna i toppen snurrar in när bilderna finns (Simon 4 dec: "animationer faktiskt fungerar").
+/* Sidotelefonerna i toppen snurrar in bakom mitten när deras bilder finns (Simon 4 dec: "animationer faktiskt
+   fungerar"). Mittentelefonen står still och syns direkt (SEO-granskningen 11 dec, H4: förut väntade alla tre, och det
+   kostade 0,7–1 s på en långsam mobil).
 
    Snurren är en CSS-animation (sida.css, @keyframes snurr-*). Förut startade den när sidan ritades, och på ett långsamt
-   nät var den klar innan bilderna hade kommit, så man såg aldrig att telefonerna snurrade in. Nu väntar telefonerna
+   nät var den klar innan bilderna hade kommit, så man såg aldrig att telefonerna snurrade in. Nu väntar sidotelefonerna
    osynliga (de har ändå inte ritats än) tills det här skriptet sätter klassen "snurra" på skärmen, och det gör det när
-   alla tre bilderna är avkodade, eller efter högst 2,5 s. Skriptet är litet och ligger först bland skripten (defer), så
+   deras två bilder är avkodade, eller efter högst 2,5 s. Skriptet är litet och ligger först bland skripten (defer), så
    att det inte väntar på GSAP. Har sidan redan visat telefonerna utan snurr (reserven i sida.css efter 3 s) blir det
    "utan-snurr" i stället, så att inget hoppar. Med "Minska rörelse" och utan JavaScript snurrar de inte, och då göms
    de aldrig (sida.css). Testet heter hemsida_telefonerna_vantar i verktyg/tester/test_hemsida.py.
@@ -154,7 +156,8 @@
     else if (fraga.addListener) fraga.addListener(byte);
     if (fraga.matches) return;
   }
-  var lager = Array.prototype.slice.call(skarm.querySelectorAll(":scope > .topp-bild"));
+  // Bara sidotelefonerna väntas in: mitten syns redan och snurrar inte (H4).
+  var lager = Array.prototype.slice.call(skarm.querySelectorAll(":scope > .topp-bild:not(.lager-mitten)"));
   var RESERV_MS = 2900;   // reserven i sida.css visar telefonerna efter 3 s
   var klar = false;
   function starta() {
