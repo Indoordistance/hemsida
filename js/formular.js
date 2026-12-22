@@ -6,6 +6,7 @@
 //   stall_pa_vantelistan  → status, och när det gick: kod, plats och antal
 //   vantelista_status     → platsen för den som öppnar sin egen länk (?plats=<kod>)
 //   skicka_kontakt        → status
+//   skicka_omdome         → status (supabase/008_omdomen.sql)
 // Adressen och den publika nyckeln står i formulärets data-url och data-nyckel (ur hemsida/fakta.py). Nyckeln skickas
 // bara som apikey, aldrig som Authorization. Ingen innerHTML: all text sätts med textContent, och texterna kommer från
 // data-attribut som mallen har escapat. Inget sparas i webbläsaren.
@@ -200,8 +201,42 @@
     });
   }
 
+  // --- Omdömet under provtelefonen (Simon 21 dec 2026) --------------------------------------------------------------
+  // Stjärnorna krävs, rutorna är frivilliga. Helt anonymt: bara betyget, texterna och språket skickas.
+  function omdome(form) {
+    form.hidden = false;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.getAttribute("data-upptagen") === "ja") return;
+      var f = form.elements;
+      var betyg = form.querySelector("input[name=betyg]:checked");
+      if (!betyg) {
+        visaStatus(form, text(form, "fel_betyg"), true);
+        form.querySelector("input[name=betyg]").focus();
+        return;
+      }
+      upptagen(form, true);
+      visaStatus(form, "", false);
+      rpc(form, "skicka_omdome", {
+        p_betyg: Number(betyg.value), p_bra: f.bra.value.trim(), p_battre: f.battre.value.trim(),
+        p_sprak: document.documentElement.lang || "sv", p_falla: f.hemsida.value
+      }).then(function (svar) {
+        upptagen(form, false);
+        var status = (svar && svar.status) || "fel_server";
+        if (status === "ok") {
+          form.reset();
+          visaStatus(form, text(form, "klar"), false);
+        } else {
+          visaStatus(form, text(form, status) || text(form, "fel_server"), true);
+        }
+      });
+    });
+  }
+
   var vl = document.querySelector("form[data-vantelista]");
   if (vl) vantelistan(vl);
   var kf = document.querySelector("form[data-kontakt]");
   if (kf) kontakt(kf);
+  var om = document.querySelector("form[data-omdome]");
+  if (om) omdome(om);
 })();

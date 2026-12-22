@@ -927,7 +927,7 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
 :is(.prova-text h3, .prova-titel, .prova-form legend, .prova-kort h4, .prova-berom, .prova-lista li) {
   overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto;
 }
-.prova-form .val span { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+:is(.prova-form .val span, .prova-spara, .prova-igen, .omdome :is(h3, label, legend)) { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .prova-text h3 { margin: 0 0 14px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: var(--spar-mellan); }
 .prova-text p { margin: 0 0 12px; max-width: 32em; color: var(--dampad); }
 .prova-text .prova-not { color: var(--text); font-weight: 700; }
@@ -941,7 +941,7 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
   background: linear-gradient(170deg, var(--topp-ljus) 0%, var(--topp-mitt) 40%, var(--salvia-ljus) 100%);
 }
 .prova-titel { margin: 0 0 4px; font-size: 1.75rem; line-height: 1.1; letter-spacing: var(--spar-mellan); }
-.prova-form, .prova-klart { display: grid; gap: 12px; }
+.prova-form, .prova-klart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .prova-form .falt, .prova-kort {
   padding: 14px; border: 1px solid rgba(255, 255, 255, .85); border-radius: 22px; background: rgba(255, 255, 255, .74);
 }
@@ -1058,6 +1058,21 @@ html:lang(ja) .steg h3 { line-height: 1.35; font-size: clamp(1.5rem, 2.8vw, 2.37
 .vantelista-adress { margin: 18px auto 0; max-width: 34em; color: var(--dampad); }
 .vantelista-adress a { font-weight: 700; overflow-wrap: anywhere; }
 .vantelista-skydd { margin: 8px auto 0; max-width: 34em; font-size: .9375rem; color: var(--dampad); }
+
+/* --- Omdömet under provtelefonen (Simon 21 dec 2026). Vald stjärna är fylld, de andra är bara en kontur. ---------- */
+.omdome { grid-template-columns: minmax(0, 1fr); max-width: 40rem; margin: clamp(48px, 7vw, 88px) auto 0; }
+.omdome-huvud h3 { margin: 0 0 10px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: var(--spar-mellan); }
+.omdome-huvud p { margin: 0; color: var(--dampad); }
+.falt.stjarnor { display: flex; flex-wrap: wrap; gap: 4px; }
+.stjarnor > legend { width: 100%; margin-bottom: 4px; }
+.stjarna { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; }
+.stjarna input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stjarna svg { pointer-events: none; fill: none; stroke: var(--petrol); stroke-width: 1.6; stroke-linejoin: round; transition: transform .16s var(--ut); }
+.stjarnor:has(input:checked) .stjarna svg { fill: var(--petrol); }
+.stjarnor .stjarna:has(input:checked) ~ .stjarna svg { fill: none; }
+.stjarna:active svg { transform: scale(.88); }
+.stjarna:has(input:focus-visible) { outline: 3px solid var(--petrol); outline-offset: 1px; }
+.omdome textarea { min-height: 104px; }
 
 /* --- Formulären (Simon 3 dec): väntelistan och kontakten. Stora fält och tydliga etiketter, som i appen. -------- */
 .formkort { max-width: 34rem; margin: clamp(28px, 4vw, 40px) auto 0; }
