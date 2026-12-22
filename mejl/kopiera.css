@@ -1,0 +1,18 @@
+/* Sidan bakom knappen Kopiera i mejlet med koden. Samma utseende som mejlet (verktyg/bygg_mejl.py). */
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../stil/typsnitt/AtkinsonHyperlegible_400Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../stil/typsnitt/AtkinsonHyperlegible_700Bold.ttf");font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:32px 16px;
+  font:400 18px/1.5 "Atkinson Hyperlegible",-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:#1D1F1E;background:#F4DFCC url("bakgrund.jpg") center/cover no-repeat fixed}
+.loggan{display:block;width:148px;height:111px}
+main{width:100%;max-width:400px;padding:38px 26px 32px;text-align:center;background:#fff;border-radius:38px;box-shadow:0 24px 60px -20px rgba(6,32,36,.35)}
+@supports (corner-shape:squircle){main{border-radius:50px;corner-shape:squircle}}
+h1{font-size:28px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+#kod{margin:20px 0 6px;padding-left:7px;font-size:clamp(44px,15vw,56px);line-height:1.15;font-weight:700;letter-spacing:7px;font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all}
+#text{margin-top:8px;text-wrap:balance}
+button{width:100%;min-height:56px;margin-top:26px;border:0;border-radius:28px;background:#0E5A5F;color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease-out}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #0E5A5F;outline-offset:4px}
+noscript p{margin-top:12px}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
